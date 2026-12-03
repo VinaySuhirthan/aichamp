@@ -1,12 +1,14 @@
 import { MetadataRoute } from "next";
+import { absoluteUrl, seoConfig } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://aibizchampion.com";
+  const now = new Date();
   return [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
-    { url: `${base}/privacy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
-    { url: `${base}/terms`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
-    { url: `${base}/disclaimer`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
-    { url: `${base}/refund`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
+    { url: seoConfig.siteUrl, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/privacy"), lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    { url: absoluteUrl("/terms"), lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    { url: absoluteUrl("/disclaimer"), lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    { url: absoluteUrl("/refund"), lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

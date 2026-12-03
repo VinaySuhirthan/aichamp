@@ -152,11 +152,14 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Master Headline: 3 Clean Lines */}
+        {/* Master Headline: Brand + 3 Clean Lines */}
         <h1
           ref={headlineRef}
           className="font-sans font-black tracking-[-0.025em] uppercase leading-[0.98] flex flex-col items-center select-none"
         >
+          <span className="block text-xs sm:text-sm font-extrabold tracking-[0.18em] text-[#FF8533] mb-2">
+            AI Biz Champ (AIBizChamp) · AI Services Agency
+          </span>
           <span className="block text-4xl sm:text-6xl md:text-7xl font-black text-[#FFF4E5] pb-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             Empowering The
           </span>

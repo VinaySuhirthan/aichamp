@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { site } from "@/content/content";
+import { seoConfig } from "@/lib/seo";
 
-const SYSTEM_PROMPT = `You are the official AI Assistant for "AI Biz Champ" (https://aibizchampion.com), an elite AI digital agency and technology consultancy led by Dr. G. Nalinipriya.
+const SYSTEM_PROMPT = `You are the official AI Assistant for "AI Biz Champ" (${seoConfig.siteUrl}), an elite AI digital agency and technology consultancy led by Dr. G. Nalinipriya.
 
 Founder & Leadership:
 - Dr. G. Nalinipriya: Professor in Information Technology, AI & Machine Learning Specialist, PhD Supervisor at a world top-ranking university.

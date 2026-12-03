@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import "../styles/globals.css";
-import { site } from "@/content/content";
+import { seoConfig, absoluteUrl } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileCTABar from "@/components/layout/MobileCTABar";
@@ -21,32 +21,65 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#FF5A00",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(seoConfig.siteUrl),
   title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
+    default: seoConfig.defaultTitle,
+    template: seoConfig.titleTemplate,
   },
-  description: site.description,
-  metadataBase: new URL("https://aibizchampion.com"),
+  description: seoConfig.defaultDescription,
+  applicationName: seoConfig.brandName,
+  authors: [{ name: seoConfig.founder.name, url: seoConfig.siteUrl }],
+  creator: seoConfig.brandName,
+  publisher: seoConfig.brandName,
+  keywords: [...seoConfig.keywords],
+  alternates: {
+    canonical: "/",
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
-    title: site.name,
-    description: site.description,
-    url: "https://aibizchampion.com",
-    siteName: site.name,
-    images: [{ url: site.ogImage, width: 1200, height: 630, alt: site.name }],
-    locale: "en_IN",
+    title: seoConfig.defaultTitle,
+    description: seoConfig.defaultDescription,
+    url: seoConfig.siteUrl,
+    siteName: seoConfig.brandName,
+    images: [
+      {
+        url: absoluteUrl(seoConfig.logoPath),
+        width: 1200,
+        height: 630,
+        alt: `${seoConfig.brandName} (${seoConfig.alternateNames[0]}) — ${seoConfig.tagline}`,
+      },
+    ],
+    locale: seoConfig.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: site.name,
-    description: site.description,
-    images: [site.ogImage],
+    title: seoConfig.defaultTitle,
+    description: seoConfig.defaultDescription,
+    images: [absoluteUrl(seoConfig.logoPath)],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -54,6 +87,13 @@ export const metadata: Metadata = {
       { url: "/favicon.png", type: "image/png" },
     ],
     apple: "/apple-icon.png",
+  },
+  manifest: "/manifest.webmanifest",
+  verification: {
+    google: seoConfig.verification.google,
+    other: seoConfig.verification.bing
+      ? { "msvalidate.01": seoConfig.verification.bing }
+      : undefined,
   },
 };
 

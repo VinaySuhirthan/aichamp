@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   },
   // Enable strict mode for better React error detection
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.aibizchamp.com" }],
+        destination: "https://aibizchamp.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
