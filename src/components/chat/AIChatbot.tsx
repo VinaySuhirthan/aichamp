@@ -1,7 +1,28 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { site } from "@/content/content";
+import { useState, useRef, useEffect, useCallback } from "react";
+
+interface SpeechRecognitionResultEventLike {
+  resultIndex: number;
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionResultEventLike) => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+interface WindowWithSpeech extends Window {
+  __openAIChat?: (e?: CustomEvent<{ message?: string }>) => void;
+  SpeechRecognition?: new () => SpeechRecognitionInstance;
+  webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+}
 
 interface Message {
   id: string;
@@ -24,7 +45,7 @@ export default function AIChatbot() {
     {
       id: "welcome",
       role: "assistant",
-      content: `Hello! I'm **Champ**, your AI consultant at AI Biz Champ.\n\nLed by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ yrs experience and 200+ AI tools), we deliver 15 high-precision services across **Design, Video, Web, AI Agents, and Academic Publishing**.\n\nFeel free to speak to me using the 🎙️ **Microphone** button or type your question below!`,
+      content: `Hello! I'm **Champ**, your AI consultant at AI Biz Champ.\n\nLed by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ yrs experience and 200+ AI tools), we deliver **20 specialized AI services** across **Visual Design, Video & AI Film, Web, Mobile Apps & ChatGPT, and Content, Music & Research**.\n\nFeel free to speak to me using the 🎙️ **Microphone** button or type your question below!`,
       timestamp: "Just now",
     },
   ]);
@@ -38,10 +59,11 @@ export default function AIChatbot() {
   const [isListening, setIsListening] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const currentStreamRef = useRef<MediaStream | null>(null);
+  const nextIdRef = useRef<number>(1);
 
   // Text-to-Speech (TTS) Playing States
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
@@ -156,7 +178,6 @@ export default function AIChatbot() {
 
   useEffect(() => {
     if (isOpen) {
-      setHasUnread(false);
       setTimeout(() => {
         // preventScroll prevents the browser window from scrolling down
         inputRef.current?.focus({ preventScroll: true });
@@ -167,16 +188,19 @@ export default function AIChatbot() {
 
   // Listen to open-ai-chat event or direct invocation (e.g. from MobileCTABar or Services cards)
   useEffect(() => {
-    const handleOpenChat = (e?: any) => {
+    const win = window as unknown as WindowWithSpeech;
+    const handleOpenChat = (e?: Event) => {
+      const customEvent = e as CustomEvent<{ message?: string }> | undefined;
       setIsOpen(true);
-      if (e?.detail?.message) {
-        setInput(e.detail.message);
+      setHasUnread(false);
+      if (customEvent?.detail?.message) {
+        setInput(customEvent.detail.message);
       }
     };
-    (window as any).__openAIChat = handleOpenChat;
+    win.__openAIChat = handleOpenChat;
     window.addEventListener("open-ai-chat", handleOpenChat);
     return () => {
-      delete (window as any).__openAIChat;
+      delete win.__openAIChat;
       window.removeEventListener("open-ai-chat", handleOpenChat);
     };
   }, []);
@@ -187,23 +211,15 @@ export default function AIChatbot() {
     }
   }, [messages, isLoading, isOpen]);
 
-  // Clean up recording / audio when unmounting
-  useEffect(() => {
-    return () => {
-      stopListening();
-      stopAudio();
-    };
-  }, []);
-
   // Stop recording / speech recognition
-  const stopListening = () => {
+  const stopListening = useCallback(() => {
     setIsListening(false);
 
     // Stop Web Speech Recognition if running
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
-      } catch (e) {
+      } catch {
         // ignore
       }
       recognitionRef.current = null;
@@ -213,7 +229,7 @@ export default function AIChatbot() {
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
       try {
         mediaRecorderRef.current.stop();
-      } catch (e) {
+      } catch {
         // ignore
       }
     }
@@ -223,7 +239,29 @@ export default function AIChatbot() {
       currentStreamRef.current.getTracks().forEach((track) => track.stop());
       currentStreamRef.current = null;
     }
-  };
+  }, []);
+
+  // Stop any active audio playback
+  const stopAudio = useCallback(() => {
+    if (currentAudioRef.current) {
+      currentAudioRef.current.pause();
+      currentAudioRef.current.currentTime = 0;
+      currentAudioRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setPlayingMsgId(null);
+    setAudioLoadingId(null);
+  }, []);
+
+  // Clean up recording / audio when unmounting
+  useEffect(() => {
+    return () => {
+      stopListening();
+      stopAudio();
+    };
+  }, [stopListening, stopAudio]);
 
   // Start recording / speech recognition (supports Web Speech API + ElevenLabs STT)
   const startListening = async () => {
@@ -234,7 +272,7 @@ export default function AIChatbot() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       currentStreamRef.current = stream;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn("Microphone access denied:", err);
       setMicError("Microphone access was denied. Please allow microphone permissions in your browser.");
       return;
@@ -243,10 +281,8 @@ export default function AIChatbot() {
     setIsListening(true);
 
     let webSpeechTranscribed = false;
-    const SpeechRecognition =
-      typeof window !== "undefined"
-        ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-        : null;
+    const win = typeof window !== "undefined" ? (window as unknown as WindowWithSpeech) : null;
+    const SpeechRecognition = win ? win.SpeechRecognition || win.webkitSpeechRecognition : null;
 
     if (SpeechRecognition) {
       try {
@@ -257,7 +293,7 @@ export default function AIChatbot() {
 
         const baseText = inputRef.current?.value || "";
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: SpeechRecognitionResultEventLike) => {
           let interimTranscript = "";
           let finalTranscript = "";
 
@@ -282,7 +318,7 @@ export default function AIChatbot() {
           }
         };
 
-        recognition.onerror = (e: any) => {
+        recognition.onerror = (e: { error?: string }) => {
           console.warn("SpeechRecognition event:", e?.error);
         };
 
@@ -371,20 +407,6 @@ export default function AIChatbot() {
     }
   };
 
-  // Stop any active audio playback
-  const stopAudio = () => {
-    if (currentAudioRef.current) {
-      currentAudioRef.current.pause();
-      currentAudioRef.current.currentTime = 0;
-      currentAudioRef.current = null;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setPlayingMsgId(null);
-    setAudioLoadingId(null);
-  };
-
   // Play audio for an assistant message using ElevenLabs TTS (with browser fallback)
   const handlePlayVoice = async (msgId: string, text: string) => {
     if (playingMsgId === msgId) {
@@ -457,8 +479,9 @@ export default function AIChatbot() {
     const text = (textToSend || input).trim();
     if (!text || isLoading) return;
 
+    const nextId = (nextIdRef.current++).toString();
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `user-${nextId}`,
       role: "user",
       content: text,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -546,7 +569,7 @@ export default function AIChatbot() {
           {parts.map((part, pIdx) => {
             if (part.startsWith("**") && part.endsWith("**")) {
               return (
-                <strong key={pIdx} className="font-semibold text-[#0c192c]">
+                <strong key={pIdx} className="font-bold text-inherit">
                   {part.slice(2, -2)}
                 </strong>
               );
@@ -560,7 +583,7 @@ export default function AIChatbot() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0ea5e9] hover:text-[#38bdf8] underline underline-offset-2 font-medium"
+                  className="text-[#FF5A00] hover:text-[#FFF4E5] underline underline-offset-2 font-bold"
                 >
                   {label}
                 </a>
@@ -579,48 +602,51 @@ export default function AIChatbot() {
       <div className="fixed bottom-8 right-8 z-50 hidden md:flex items-center">
         {!isOpen && (
           <button
-            onClick={() => setIsOpen(true)}
-            className="rgb-border-pill rgb-soft-glow group relative flex items-center gap-3.5 px-5 py-3.5 rounded-full bg-white text-[#0c192c] border border-[#bae6fd] shadow-[0_12px_36px_rgba(2,132,199,0.22),0_2px_10px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_44px_rgba(2,132,199,0.35)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+            onClick={() => {
+              setIsOpen(true);
+              setHasUnread(false);
+            }}
+            className="rgb-border-pill rgb-soft-glow group relative flex items-center gap-3.5 px-5 py-3.5 rounded-full bg-[#141414] text-[#FFF4E5] border-2 border-[#FF5A00] shadow-[0_12px_36px_rgba(255,90,0,0.38),0_2px_10px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_44px_rgba(255,90,0,0.6)] hover:border-[#FFF4E5] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             aria-label="Open Champ AI Chat"
           >
-            {/* Subtle soft sky blue aura ring on hover */}
-            <span className="absolute -inset-0.5 rounded-full bg-[#38bdf8]/25 blur-sm group-hover:opacity-100 opacity-0 transition duration-300 pointer-events-none" />
+            {/* Subtle soft orange aura ring on hover */}
+            <span className="absolute -inset-0.5 rounded-full bg-[#FF5A00]/35 blur-sm group-hover:opacity-100 opacity-0 transition duration-300 pointer-events-none" />
 
-            {/* AI Avatar Icon with 4-point Sparkle & Chromatic Gradient */}
-            <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#6366f1] to-[#38bdf8] text-white shadow-sm">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            {/* AI Avatar Icon with 4-point Sparkle */}
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-tr from-[#E04E00] via-[#FF5A00] to-[#FF8533] text-[#FFF4E5] border border-[#FFF4E5]/70 shadow-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" />
               </svg>
               {/* Online indicator */}
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#10b981] rounded-full border-2 border-white" />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#FFF4E5] rounded-full border-2 border-[#141414]" />
             </div>
 
             {/* Label */}
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
-                <span className="font-heading font-extrabold text-sm tracking-tight text-[#0c192c]">
+                <span className="font-heading font-black text-base tracking-tight text-[#FFF4E5]">
                   Ask Champ
                 </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#e0f2fe] text-[#0284c7] font-sans font-semibold border border-[#bae6fd]">
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FF5A00] text-[#FFF4E5] font-sans font-extrabold border border-[#FFF4E5]/80">
                   Online
                 </span>
               </div>
-              <span className="text-[11px] text-[#64748b] font-sans font-medium">
+              <span className="text-xs text-[#F7E4C8] font-sans font-bold">
                 Champ · Voice &amp; AI
               </span>
             </div>
 
             {/* Right arrow */}
             <svg
-              width="14"
-              height="14"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="2.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-[#64748b] group-hover:text-[#0284c7] group-hover:translate-x-0.5 transition-all ml-0.5"
+              className="text-[#F7E4C8] group-hover:text-[#FF5A00] group-hover:translate-x-0.5 transition-all ml-0.5"
               aria-hidden="true"
             >
               <polyline points="9 18 15 12 9 6" />
@@ -628,7 +654,7 @@ export default function AIChatbot() {
 
             {/* Unread dot */}
             {hasUnread && (
-              <span className="w-2.5 h-2.5 bg-[#0284c7] rounded-full animate-ping" />
+              <span className="w-2.5 h-2.5 bg-[#FF5A00] rounded-full animate-ping" />
             )}
           </button>
         )}
@@ -649,13 +675,13 @@ export default function AIChatbot() {
                 }
               : undefined
           }
-          className={`fixed z-[200] flex flex-col bg-white backdrop-blur-2xl border border-[#bae6fd] shadow-[0_25px_80px_rgba(2,132,199,0.28),0_0_35px_rgba(14,165,233,0.18)] overflow-hidden animate-in fade-in zoom-in-95 duration-200 ${
+          className={`fixed z-[200] flex flex-col bg-[#141414] backdrop-blur-2xl border-2 border-[#FF5A00] shadow-[0_25px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(255,90,0,0.3)] overflow-hidden animate-in fade-in zoom-in-95 duration-200 ${
             !position
               ? "inset-x-0 bottom-0 w-full h-[88vh] max-h-[88vh] rounded-t-3xl sm:inset-auto sm:bottom-8 sm:right-8 sm:w-[420px] sm:h-[620px] sm:max-h-[85vh] sm:rounded-2xl"
               : "w-[calc(100vw-24px)] sm:w-[420px] h-[600px] max-h-[85vh] rounded-2xl"
           } ${
             isDragging
-              ? "select-none shadow-[0_35px_90px_rgba(2,132,199,0.5)] scale-[1.01] transition-none cursor-grabbing"
+              ? "select-none shadow-[0_35px_90px_rgba(255,90,0,0.45)] scale-[1.01] transition-none cursor-grabbing"
               : ""
           }`}
         >
@@ -665,12 +691,12 @@ export default function AIChatbot() {
             onTouchStart={handleTouchStartHeader}
             onDoubleClick={handleResetPosition}
             title="Drag header to move chatbox anywhere • Double-click to snap back"
-            className="relative flex items-center justify-between px-3.5 sm:px-5 py-3.5 bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#6366f1] text-white border-b border-[#0284c7] shadow-sm cursor-grab active:cursor-grabbing select-none"
+            className="relative flex items-center justify-between px-3.5 sm:px-5 py-3.5 bg-gradient-to-r from-[#0D0D0D] via-[#141414] to-[#0D0D0D] text-[#FFF4E5] border-b-2 border-[#FF5A00]/80 shadow-sm cursor-grab active:cursor-grabbing select-none"
           >
             <div className="flex items-center gap-2.5 sm:gap-3 pointer-events-none">
               {/* Drag Grip Handle */}
               <div
-                className="flex items-center text-white/60 cursor-grab"
+                className="flex items-center text-[#FFF4E5]/70 cursor-grab"
                 title="Drag to move"
                 aria-hidden="true"
               >
@@ -684,23 +710,23 @@ export default function AIChatbot() {
                 </svg>
               </div>
 
-              <div className="relative w-9 h-9 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-white shadow-md shrink-0">
+              <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#E04E00] via-[#FF5A00] to-[#FF8533] text-[#FFF4E5] border-2 border-[#FFF4E5]/75 flex items-center justify-center shadow-md shrink-0">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" />
                 </svg>
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#10b981] rounded-full border-2 border-white" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#FFF4E5] rounded-full border-2 border-[#141414]" />
               </div>
 
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-heading font-bold text-sm text-white tracking-tight">
+                  <h3 className="font-heading font-black text-base text-[#FFF4E5] tracking-tight">
                     Champ
                   </h3>
-                  <span className="text-[9px] px-2 py-0.5 rounded-full bg-white/25 text-white font-sans font-semibold border border-white/30">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FF5A00] text-[#FFF4E5] font-sans font-extrabold border border-[#FFF4E5]/80">
                     Voice & Chat
                   </span>
                 </div>
-                <p className="text-[10.5px] text-[#e0f2fe] font-sans">
+                <p className="text-xs font-bold text-[#F7E4C8] font-sans">
                   AI Advisor · Dr. G. Nalinipriya
                 </p>
               </div>
@@ -711,11 +737,11 @@ export default function AIChatbot() {
               {position !== null && (
                 <button
                   onClick={handleResetPosition}
-                  className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#FFF4E5]/85 hover:text-[#FF5A00] hover:bg-[#FF5A00]/15 transition-colors cursor-pointer"
                   title="Snap back to default corner"
                   aria-label="Reset chatbox position"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                     <path d="M3 3v5h5" />
                   </svg>
@@ -723,18 +749,18 @@ export default function AIChatbot() {
               )}
               <button
                 onClick={clearChat}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#FFF4E5]/85 hover:text-[#FF5A00] hover:bg-[#FF5A00]/15 transition-colors cursor-pointer"
                 title="Clear Chat History"
                 aria-label="Clear chat"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                 </svg>
               </button>
               {/* Minimize Chat Symbol */}
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#FFF4E5]/85 hover:text-[#FF5A00] hover:bg-[#FF5A00]/15 transition-colors cursor-pointer"
                 title="Minimize Chat"
                 aria-label="Minimize chat"
               >
@@ -746,11 +772,11 @@ export default function AIChatbot() {
               {/* Close Chat */}
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#FFF4E5]/85 hover:text-[#FF5A00] hover:bg-[#FF5A00]/15 transition-colors cursor-pointer"
                 title="Close Chat"
                 aria-label="Close chat"
               >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
               </button>
@@ -760,7 +786,7 @@ export default function AIChatbot() {
           {/* Messages Body */}
           <div
             ref={messagesContainerRef}
-            className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#faf7f0] scrollbar-thin scrollbar-thumb-[#bae6fd]"
+            className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#090909] scrollbar-thin scrollbar-thumb-[#FF5A00]/30"
           >
             {messages.map((msg) => (
               <div
@@ -768,23 +794,23 @@ export default function AIChatbot() {
                 className={`flex gap-2.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-7 h-7 rounded-full bg-[#0284c7] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#E04E00] via-[#FF5A00] to-[#FF8533] text-[#FFF4E5] border border-[#FFF4E5]/70 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" />
                     </svg>
                   </div>
                 )}
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
                     msg.role === "user"
-                      ? "bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white rounded-tr-xs font-sans font-medium shadow-md shadow-[#0284c7]/20"
-                      : "bg-white text-[#0c192c] border border-[#e8dfd3] rounded-tl-xs font-sans shadow-sm"
+                      ? "bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5]/75 rounded-tr-xs font-sans font-bold shadow-md shadow-[#FF5A00]/30"
+                      : "bg-[#141414] text-[#FFF4E5] border-2 border-[#FF5A00]/70 rounded-tl-xs font-sans font-semibold shadow-sm"
                   }`}
                 >
                   {renderFormattedMessage(msg.content)}
 
                   {/* Message Bottom Row: Audio Playback & Timestamp */}
-                  <div className="mt-2 pt-1.5 border-t border-black/5 flex items-center justify-between gap-2 text-[10px]">
+                  <div className="mt-2 pt-1.5 border-t border-[#FFF4E5]/15 flex items-center justify-between gap-2 text-xs">
                     {msg.role === "assistant" ? (
                       <button
                         type="button"
@@ -795,14 +821,14 @@ export default function AIChatbot() {
                             ? "Stop playback"
                             : "Listen to answer (ElevenLabs Voice)"
                         }
-                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-medium transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold transition-all cursor-pointer ${
                           playingMsgId === msg.id
-                            ? "bg-[#0284c7] text-white shadow-sm"
-                            : "bg-[#e0f2fe] text-[#0284c7] hover:bg-[#bae6fd]"
+                            ? "bg-[#FF5A00] text-[#FFF4E5] border border-[#FFF4E5] shadow-sm"
+                            : "bg-[#090909] text-[#FF8533] hover:bg-[#FF5A00] hover:text-[#FFF4E5] border border-[#FF5A00]/75"
                         }`}
                       >
                         {audioLoadingId === msg.id ? (
-                          <span className="w-2.5 h-2.5 border-1.5 border-[#0284c7] border-t-transparent rounded-full animate-spin inline-block" />
+                          <span className="w-2.5 h-2.5 border-1.5 border-[#FF5A00] border-t-transparent rounded-full animate-spin inline-block" />
                         ) : playingMsgId === msg.id ? (
                           <>
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
@@ -810,14 +836,14 @@ export default function AIChatbot() {
                             </svg>
                             <span>Stop</span>
                             <span className="flex items-center gap-0.5">
-                              <span className="w-0.5 h-2 bg-white rounded-full animate-pulse" />
-                              <span className="w-0.5 h-3 bg-white rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
-                              <span className="w-0.5 h-1.5 bg-white rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                              <span className="w-0.5 h-2 bg-[#FFF4E5] rounded-full animate-pulse" />
+                              <span className="w-0.5 h-3 bg-[#FFF4E5] rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
+                              <span className="w-0.5 h-1.5 bg-[#FFF4E5] rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
                             </span>
                           </>
                         ) : (
                           <>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                               <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
                             </svg>
@@ -830,8 +856,8 @@ export default function AIChatbot() {
                     )}
 
                     <span
-                      className={`text-[10px] ${
-                        msg.role === "user" ? "text-white/80" : "text-[#64748b]"
+                      className={`text-[11px] font-bold ${
+                        msg.role === "user" ? "text-[#FFF4E5]/90" : "text-[#F7E4C8]"
                       }`}
                     >
                       {msg.timestamp}
@@ -844,15 +870,15 @@ export default function AIChatbot() {
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex gap-2.5 justify-start">
-                <div className="w-7 h-7 rounded-full bg-[#0284c7] text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#E04E00] via-[#FF5A00] to-[#FF8533] text-[#FFF4E5] border border-[#FFF4E5]/70 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" />
                   </svg>
                 </div>
-                <div className="bg-white border border-[#e8dfd3] rounded-2xl rounded-tl-xs px-4 py-3 flex items-center gap-1.5 shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-bounce" style={{ animationDelay: "300ms" }} />
+                <div className="bg-[#141414] border-2 border-[#FF5A00]/70 rounded-2xl rounded-tl-xs px-4 py-3 flex items-center gap-1.5 shadow-sm">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             )}
@@ -862,12 +888,12 @@ export default function AIChatbot() {
 
           {/* Quick Prompts (only shown if few messages) */}
           {messages.length <= 2 && !isLoading && !isListening && (
-            <div className="px-3 py-2 bg-[#f4efe6] border-t border-[#e8dfd3] flex gap-1.5 overflow-x-auto scrollbar-none">
+            <div className="px-3 py-2.5 bg-[#0F0F0F] border-t-2 border-[#FF5A00]/45 flex gap-1.5 overflow-x-auto scrollbar-none">
               {STARTER_PROMPTS.map((prompt, i) => (
                 <button
                   key={i}
                   onClick={() => handleSend(prompt)}
-                  className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-[#e0f2fe] text-[#0284c7] hover:text-[#0369a1] text-[11px] font-sans font-medium border border-[#e8dfd3] transition-colors cursor-pointer shadow-xs"
+                  className="whitespace-nowrap px-3 py-1.5 rounded-full bg-[#141414] hover:bg-[#FF5A00] text-[#FFF4E5] text-xs font-sans font-bold border-2 border-[#FF5A00]/75 hover:border-[#FFF4E5] transition-colors cursor-pointer shadow-xs"
                 >
                   {prompt}
                 </button>
@@ -877,24 +903,24 @@ export default function AIChatbot() {
 
           {/* Speech-to-Text Active Recording Banner */}
           {isListening && (
-            <div className="px-3 py-2 bg-rose-50 border-t border-rose-200 flex items-center justify-between text-xs text-rose-700 animate-in fade-in slide-in-from-bottom-1">
+            <div className="px-3 py-2 bg-[#1F0B00] border-t-2 border-[#FF5A00] flex items-center justify-between text-xs font-bold text-[#FFF4E5] animate-in fade-in slide-in-from-bottom-1">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5A00] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF5A00]" />
                 </span>
-                <span className="font-semibold">Listening to your voice...</span>
+                <span className="font-bold">Listening to your voice...</span>
                 <div className="flex items-center gap-0.5 ml-1">
-                  <span className="w-0.5 h-3 bg-rose-500 rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
-                  <span className="w-0.5 h-4.5 bg-rose-500 rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
-                  <span className="w-0.5 h-2.5 bg-rose-500 rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
-                  <span className="w-0.5 h-4 bg-rose-500 rounded-full animate-pulse" style={{ animationDelay: "75ms" }} />
+                  <span className="w-0.5 h-3 bg-[#FF5A00] rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
+                  <span className="w-0.5 h-4.5 bg-[#FF5A00] rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
+                  <span className="w-0.5 h-2.5 bg-[#FF5A00] rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                  <span className="w-0.5 h-4 bg-[#FF5A00] rounded-full animate-pulse" style={{ animationDelay: "75ms" }} />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={stopListening}
-                className="text-[11px] font-semibold text-rose-700 hover:text-white bg-rose-100 hover:bg-rose-600 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer"
+                className="text-xs font-black text-[#FFF4E5] bg-[#FF5A00] hover:bg-[#FF7A2E] border border-[#FFF4E5] px-3 py-0.5 rounded-full transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -903,20 +929,20 @@ export default function AIChatbot() {
 
           {/* Transcribing Indicator */}
           {isTranscribing && (
-            <div className="px-3 py-1.5 bg-[#e0f2fe] border-t border-[#bae6fd] flex items-center gap-2 text-xs text-[#0284c7]">
-              <div className="w-3 h-3 border-2 border-[#0284c7] border-t-transparent rounded-full animate-spin" />
-              <span className="font-medium">Transcribing speech with ElevenLabs AI...</span>
+            <div className="px-3 py-1.5 bg-[#0F0F0F] border-t-2 border-[#FF5A00]/60 flex items-center gap-2 text-xs font-bold text-[#FF8533]">
+              <div className="w-3 h-3 border-2 border-[#FF5A00] border-t-transparent rounded-full animate-spin" />
+              <span className="font-bold">Transcribing speech with ElevenLabs AI...</span>
             </div>
           )}
 
           {/* Mic Error Banner */}
           {micError && (
-            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between text-xs text-amber-800">
+            <div className="px-3 py-1.5 bg-amber-950/80 border-t border-amber-500/40 flex items-center justify-between text-xs font-bold text-amber-200">
               <span className="line-clamp-1">{micError}</span>
               <button
                 type="button"
                 onClick={() => setMicError(null)}
-                className="text-amber-600 hover:text-amber-900 ml-2 font-bold cursor-pointer"
+                className="text-amber-300 hover:text-white ml-2 font-bold cursor-pointer"
               >
                 ×
               </button>
@@ -924,7 +950,7 @@ export default function AIChatbot() {
           )}
 
           {/* Footer Input Area */}
-          <div className="p-3 bg-white border-t border-[#e8dfd3]">
+          <div className="p-3 bg-[#141414] border-t-2 border-[#FF5A00]/65">
             <div className="relative flex items-center gap-2">
               <input
                 ref={inputRef}
@@ -934,8 +960,8 @@ export default function AIChatbot() {
                 onKeyDown={handleKeyDown}
                 placeholder={isListening ? "Listening... speak now" : "Ask about AI services, tools, pricing..."}
                 disabled={isLoading || isTranscribing}
-                className={`flex-1 bg-[#faf7f0] text-[#0c192c] placeholder-[#64748b] text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-[#e8dfd3] focus:outline-none focus:border-[#0284c7] focus:bg-white focus:ring-1 focus:ring-[#0284c7] transition-all ${
-                  isListening ? "ring-2 ring-rose-400 border-rose-400 bg-rose-50/25" : ""
+                className={`flex-1 bg-[#090909] text-[#FFF4E5] placeholder-[#E6CFAF]/70 text-sm font-semibold px-3.5 py-2.5 rounded-xl border-2 border-[#FF5A00]/75 focus:outline-none focus:border-[#FFF4E5] focus:bg-[#111111] focus:ring-2 focus:ring-[#FF5A00]/50 transition-all ${
+                  isListening ? "ring-2 ring-[#FF5A00] border-[#FFF4E5] bg-[#1F0B00]" : ""
                 }`}
               />
 
@@ -952,8 +978,8 @@ export default function AIChatbot() {
                 aria-label={isListening ? "Stop voice input" : "Start voice input"}
                 className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                   isListening
-                    ? "bg-rose-500 text-white shadow-lg shadow-rose-500/40 animate-pulse scale-105"
-                    : "bg-[#e0f2fe] text-[#0284c7] hover:bg-[#bae6fd] hover:text-[#0369a1] border border-[#bae6fd]"
+                    ? "bg-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5] shadow-lg shadow-[#FF5A00]/50 animate-pulse scale-105"
+                    : "bg-[#090909] text-[#FF5A00] hover:bg-[#FF5A00] hover:text-[#FFF4E5] border-2 border-[#FF5A00]/80"
                 }`}
               >
                 {isListening ? (
@@ -961,7 +987,7 @@ export default function AIChatbot() {
                     <rect x="6" y="6" width="12" height="12" rx="2" />
                   </svg>
                 ) : (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
                     <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                     <line x1="12" y1="19" x2="12" y2="23" />
@@ -975,22 +1001,22 @@ export default function AIChatbot() {
                 type="button"
                 onClick={() => handleSend()}
                 disabled={!input.trim() || isLoading || isTranscribing}
-                className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5]/85 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer shrink-0 font-black"
                 aria-label="Send message"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                 </svg>
               </button>
             </div>
 
             {/* Consultation Callout */}
-            <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#e8dfd3] text-[10px] text-[#64748b]">
+            <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-[#FF5A00]/35 text-xs font-bold text-[#F7E4C8]">
               <span>Need custom AI scoping?</span>
               <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="text-[#0284c7] hover:underline font-semibold flex items-center gap-1"
+                className="text-[#FF5A00] hover:text-[#FFF4E5] hover:underline font-black flex items-center gap-1"
               >
                 Book a Consultation →
               </a>

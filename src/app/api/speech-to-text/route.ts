@@ -51,10 +51,11 @@ export async function POST(req: NextRequest) {
       text: data.text || "",
       words: data.words || [],
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Speech-to-text route error:", error);
+    const message = error instanceof Error ? error.message : "Failed to transcribe audio.";
     return NextResponse.json(
-      { error: error?.message || "Failed to transcribe audio." },
+      { error: message },
       { status: 500 }
     );
   }

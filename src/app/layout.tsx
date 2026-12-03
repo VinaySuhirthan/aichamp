@@ -5,10 +5,8 @@ import "../styles/globals.css";
 import { site } from "@/content/content";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import Preloader from "@/components/layout/Preloader";
 import MobileCTABar from "@/components/layout/MobileCTABar";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
-import FloatingSendMessage from "@/components/layout/FloatingSendMessage";
 import AIChatbot from "@/components/chat/AIChatbot";
 
 const playfair = Playfair_Display({

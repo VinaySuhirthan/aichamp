@@ -21,47 +21,47 @@ export default function Floating3DShape({
   className = "",
   style = {},
 }: Floating3DShapeProps) {
-  // Theme gradients & shadows matching the strict warm cream / navy / cyan / lavender / pink / mint palette
+  // Theme gradients & shadows matching Fanta Orange (#FF5A00), Premium Black (#090909) & Vanilla Cream (#FFF4E5)
   const themeStyles = {
     cyan: {
       gradient:
-        "radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.85) 16%, rgba(56, 189, 248, 0.48) 46%, rgba(14, 165, 233, 0.32) 75%, rgba(2, 132, 199, 0.2) 100%)",
+        "radial-gradient(circle at 35% 28%, rgba(255, 133, 51, 0.95) 0%, rgba(255, 90, 0, 0.8) 28%, rgba(224, 78, 0, 0.55) 55%, rgba(18, 18, 18, 0.72) 85%, rgba(9, 9, 9, 0.9) 100%)",
       shadow:
-        "inset -10px -10px 22px rgba(2, 132, 199, 0.22), inset 8px 8px 18px rgba(255, 255, 255, 0.95), inset -2px -2px 6px rgba(56, 189, 248, 0.3), 0 20px 38px -10px rgba(2, 132, 199, 0.16), 0 8px 18px -4px rgba(14, 165, 233, 0.1)",
-      border: "1px solid rgba(255, 255, 255, 0.75)",
-      glow: "rgba(56, 189, 248, 0.24)",
+        "inset -10px -10px 22px rgba(9, 9, 9, 0.65), inset 8px 8px 18px rgba(255, 244, 229, 0.45), inset -2px -2px 6px rgba(255, 90, 0, 0.45), 0 20px 38px -10px rgba(255, 90, 0, 0.4), 0 8px 18px -4px rgba(255, 133, 51, 0.25)",
+      border: "1.5px solid rgba(255, 90, 0, 0.8)",
+      glow: "rgba(255, 90, 0, 0.45)",
     },
     lavender: {
       gradient:
-        "radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.85) 16%, rgba(165, 180, 252, 0.46) 46%, rgba(129, 140, 248, 0.32) 75%, rgba(99, 102, 241, 0.2) 100%)",
+        "radial-gradient(circle at 35% 28%, rgba(255, 244, 229, 0.96) 0%, rgba(255, 133, 51, 0.65) 28%, rgba(255, 90, 0, 0.42) 55%, rgba(18, 18, 18, 0.7) 85%, rgba(9, 9, 9, 0.88) 100%)",
       shadow:
-        "inset -10px -10px 22px rgba(99, 102, 241, 0.2), inset 8px 8px 18px rgba(255, 255, 255, 0.95), inset -2px -2px 6px rgba(192, 132, 252, 0.28), 0 20px 38px -10px rgba(99, 102, 241, 0.14), 0 8px 18px -4px rgba(129, 140, 248, 0.09)",
-      border: "1px solid rgba(255, 255, 255, 0.75)",
-      glow: "rgba(129, 140, 248, 0.22)",
+        "inset -10px -10px 22px rgba(9, 9, 9, 0.6), inset 8px 8px 18px rgba(255, 244, 229, 0.68), inset -2px -2px 6px rgba(255, 90, 0, 0.35), 0 20px 38px -10px rgba(255, 90, 0, 0.3), 0 8px 18px -4px rgba(255, 244, 229, 0.2)",
+      border: "1.5px solid rgba(255, 244, 229, 0.7)",
+      glow: "rgba(255, 90, 0, 0.35)",
     },
     rose: {
       gradient:
-        "radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 241, 242, 0.85) 16%, rgba(244, 114, 182, 0.4) 46%, rgba(251, 113, 133, 0.28) 75%, rgba(225, 29, 72, 0.16) 100%)",
+        "radial-gradient(circle at 35% 28%, rgba(255, 90, 0, 0.92) 0%, rgba(255, 122, 46, 0.7) 28%, rgba(24, 24, 24, 0.65) 60%, rgba(9, 9, 9, 0.9) 100%)",
       shadow:
-        "inset -10px -10px 22px rgba(244, 114, 182, 0.2), inset 8px 8px 18px rgba(255, 255, 255, 0.95), inset -2px -2px 6px rgba(251, 146, 60, 0.25), 0 20px 38px -10px rgba(244, 114, 182, 0.14), 0 8px 18px -4px rgba(251, 113, 133, 0.08)",
-      border: "1px solid rgba(255, 255, 255, 0.75)",
-      glow: "rgba(244, 114, 182, 0.2)",
+        "inset -10px -10px 22px rgba(9, 9, 9, 0.62), inset 8px 8px 18px rgba(255, 133, 51, 0.55), inset -2px -2px 6px rgba(255, 90, 0, 0.35), 0 20px 38px -10px rgba(255, 90, 0, 0.35), 0 8px 18px -4px rgba(255, 90, 0, 0.2)",
+      border: "1.5px solid rgba(255, 90, 0, 0.75)",
+      glow: "rgba(255, 90, 0, 0.4)",
     },
     ice: {
       gradient:
-        "radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(240, 253, 250, 0.85) 16%, rgba(45, 212, 191, 0.42) 46%, rgba(56, 189, 248, 0.3) 75%, rgba(14, 165, 233, 0.18) 100%)",
+        "radial-gradient(circle at 35% 28%, rgba(255, 244, 229, 0.98) 0%, rgba(255, 133, 51, 0.55) 28%, rgba(255, 90, 0, 0.35) 55%, rgba(20, 20, 20, 0.75) 85%, rgba(9, 9, 9, 0.9) 100%)",
       shadow:
-        "inset -10px -10px 22px rgba(13, 148, 136, 0.2), inset 8px 8px 18px rgba(255, 255, 255, 0.95), inset -2px -2px 6px rgba(56, 189, 248, 0.28), 0 20px 38px -10px rgba(13, 148, 136, 0.14), 0 8px 18px -4px rgba(45, 212, 191, 0.08)",
-      border: "1px solid rgba(255, 255, 255, 0.75)",
-      glow: "rgba(45, 212, 191, 0.22)",
+        "inset -10px -10px 22px rgba(9, 9, 9, 0.58), inset 8px 8px 18px rgba(255, 244, 229, 0.68), inset -2px -2px 6px rgba(255, 90, 0, 0.3), 0 20px 38px -10px rgba(255, 90, 0, 0.28), 0 8px 18px -4px rgba(255, 244, 229, 0.16)",
+      border: "1.5px solid rgba(255, 244, 229, 0.6)",
+      glow: "rgba(255, 90, 0, 0.3)",
     },
     mint: {
       gradient:
-        "radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(240, 253, 244, 0.85) 16%, rgba(52, 211, 153, 0.4) 46%, rgba(16, 185, 129, 0.28) 75%, rgba(5, 150, 105, 0.16) 100%)",
+        "radial-gradient(circle at 35% 28%, rgba(255, 133, 51, 0.95) 0%, rgba(255, 90, 0, 0.75) 28%, rgba(20, 20, 20, 0.65) 60%, rgba(9, 9, 9, 0.88) 100%)",
       shadow:
-        "inset -10px -10px 22px rgba(5, 150, 105, 0.2), inset 8px 8px 18px rgba(255, 255, 255, 0.95), inset -2px -2px 6px rgba(52, 211, 153, 0.25), 0 20px 38px -10px rgba(5, 150, 105, 0.14), 0 8px 18px -4px rgba(16, 185, 129, 0.08)",
-      border: "1px solid rgba(255, 255, 255, 0.75)",
-      glow: "rgba(52, 211, 153, 0.22)",
+        "inset -10px -10px 22px rgba(9, 9, 9, 0.62), inset 8px 8px 18px rgba(255, 244, 229, 0.52), inset -2px -2px 6px rgba(255, 90, 0, 0.35), 0 20px 38px -10px rgba(255, 90, 0, 0.38), 0 8px 18px -4px rgba(255, 133, 51, 0.2)",
+      border: "1.5px solid rgba(255, 90, 0, 0.75)",
+      glow: "rgba(255, 90, 0, 0.38)",
     },
   }[theme];
 
@@ -110,9 +110,8 @@ export default function Floating3DShape({
       aria-hidden="true"
     >
       <div
-        className={`relative w-full h-full ${
-          isBlob ? "animate-blob-morph" : ""
-        }`}
+        className={`relative w-full h-full ${isBlob ? "animate-blob-morph" : ""
+          }`}
         style={{
           background: themeStyles.gradient,
           boxShadow: themeStyles.shadow,
@@ -120,10 +119,10 @@ export default function Floating3DShape({
           borderRadius: isBlob
             ? "60% 40% 30% 70% / 60% 30% 70% 40%"
             : isEllipsoid
-            ? "50%"
-            : isPill
-            ? "9999px"
-            : "50%",
+              ? "50%"
+              : isPill
+                ? "9999px"
+                : "50%",
         }}
       >
         {/* Primary Specular Glint Oval */}

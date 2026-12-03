@@ -57,7 +57,7 @@ export default function FAQ() {
     <section
       ref={sectionRef}
       id="faq"
-      className="py-16 md:py-24 bg-[#faf7f0] relative overflow-hidden border-t border-[#e8dfd3]"
+      className="py-16 md:py-24 bg-[#0C0C0C] relative overflow-hidden border-t-2 border-[#FF5A00]/75"
       aria-labelledby="faq-heading"
     >
       {/* ── Floating 3D Bubbles on Outer Borders ── */}
@@ -91,37 +91,37 @@ export default function FAQ() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-start">
           {/* Left Column: Heading & Quick Support Card */}
           <div className="md:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0ea5e9]/30 bg-white text-[#0284c7] text-[11px] font-sans font-semibold tracking-wider uppercase mb-3 shadow-xs faq-reveal">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-sans font-black tracking-wider uppercase mb-3 shadow-[0_0_16px_rgba(255,90,0,0.3)] faq-reveal">
+              <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
               <span>FREQUENTLY ASKED</span>
             </div>
 
             <h2
               id="faq-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0c192c] font-medium tracking-tight mb-4 faq-reveal leading-tight"
+              className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#FFF4E5] font-black tracking-tight mb-4 faq-reveal leading-tight"
             >
-              Frequently Asked <span className="text-[#0284c7] italic">Questions</span>
+              Frequently Asked <span className="text-[#FF5A00] italic">Questions</span>
             </h2>
 
-            <p className="text-[#475569] text-sm sm:text-base max-w-md faq-reveal leading-relaxed mb-6 font-sans">
+            <p className="text-[#F7E4C8] text-base sm:text-lg font-semibold max-w-md faq-reveal leading-relaxed mb-6 font-sans">
               Everything you need to know about our engagement models, delivery timelines, guarantees, and collaboration process.
             </p>
 
             {/* Quick Support Card */}
-            <div className="p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#e8dfd3] shadow-[0_4px_16px_rgba(12,25,44,0.04)] faq-reveal">
+            <div className="p-6 rounded-2xl bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/80 shadow-[0_0_24px_rgba(255,90,0,0.25)] faq-reveal">
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-                <span className="text-xs font-bold text-[#0c192c] uppercase tracking-wider font-sans">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-pulse" />
+                <span className="text-sm font-black text-[#FFF4E5] uppercase tracking-wider font-sans">
                   Instant AI Concierge Online
                 </span>
               </div>
-              <p className="text-xs text-[#64748b] leading-relaxed mb-4">
+              <p className="text-sm text-[#F7E4C8] font-semibold leading-relaxed mb-4">
                 Have a unique requirement or question not listed here? Ask our interactive voice & text assistant right now.
               </p>
               <button
                 type="button"
                 onClick={handleOpenAIChat}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#e0f2fe] hover:bg-[#0284c7] text-[#0284c7] hover:text-white border border-[#bae6fd] text-xs font-sans font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5A00] hover:bg-[#FF7A2E] text-[#FFF4E5] border-2 border-[#FFF4E5]/85 text-sm font-sans font-black tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_0_18px_rgba(255,90,0,0.45)] hover:scale-105"
               >
                 <span>🎙️ Ask Champ</span>
                 <span>→</span>
@@ -130,7 +130,7 @@ export default function FAQ() {
           </div>
 
           {/* Right Column: Accordion Items */}
-          <div className="md:col-span-7 faq-reveal bg-white/90 backdrop-blur-md rounded-2xl border border-[#e8dfd3] p-6 sm:p-8 shadow-[0_4px_24px_rgba(12,25,44,0.03)]">
+          <div className="md:col-span-7 faq-reveal bg-[#141414]/95 backdrop-blur-md rounded-2xl border-2 border-[#FF5A00]/80 p-6 sm:p-8 shadow-[0_0_28px_rgba(255,90,0,0.22)]">
             <Accordion items={faq.items} variant="light" />
           </div>
         </div>

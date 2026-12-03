@@ -5,9 +5,9 @@ import Floating3DShape from "@/components/ui/Floating3DShape";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[var(--surface-2)] border-t border-[var(--border)] py-16 md:py-20 overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#0ea5e9]/40 before:to-transparent" role="contentinfo">
+    <footer className="relative bg-[#070707] border-t-2 border-[#FF5A00] py-16 md:py-20 overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#FF5A00] before:to-transparent" role="contentinfo">
       {/* ── Flowing Gradient Light Beam Across Top ── */}
-      <div className="animate-flow-line absolute top-0 left-0 w-80 h-[2px] bg-gradient-to-r from-transparent via-[#0284c7] to-transparent pointer-events-none z-10" />
+      <div className="animate-flow-line absolute top-0 left-0 w-80 h-[3px] bg-gradient-to-r from-transparent via-[#FF5A00] to-transparent pointer-events-none z-10" />
 
       {/* ── 3D Bubble & Ambient Lighting ── */}
       <Floating3DShape
@@ -26,20 +26,20 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#0ea5e9]/30 bg-white p-0.5 shadow-sm flex-shrink-0">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#FF5A00] bg-[#141414] p-0.5 shadow-[0_0_16px_rgba(255,90,0,0.4)] flex-shrink-0">
                 <Image
                   src="/logo.png"
                   alt="AI Biz Champ Brand Mark"
-                  width={40}
-                  height={40}
+                  width={44}
+                  height={44}
                   className="object-contain w-full h-full rounded-full"
                 />
               </div>
-              <p className="font-serif text-2xl text-[#0c192c] tracking-[-0.02em] font-bold">
+              <p className="font-serif text-2xl sm:text-3xl text-[#FFF4E5] tracking-[-0.02em] font-black">
                 AI Biz Champ
               </p>
             </div>
-            <p className="text-[#475569] text-sm leading-relaxed max-w-xs">
+            <p className="text-[#F7E4C8] text-base font-semibold leading-relaxed max-w-xs">
               Because Quality Matters. Expert AI-powered services led by Dr. G. Nalinipriya, Professor and AI Specialist.
             </p>
           </div>
@@ -51,12 +51,12 @@ export default function Footer() {
               <ul className="space-y-3 list-none">
                 {nav.map((item) => (
                   <li key={item.href}>
-                    <a
-                      href={item.href}
-                      className="text-[#475569] text-sm hover:text-[#0284c7] transition-colors no-underline focus-visible:outline-[#0ea5e9]"
+                    <Link
+                      href={`/${item.href}`}
+                      className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -70,7 +70,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-[#475569] text-sm hover:text-[#0284c7] transition-colors no-underline break-all focus-visible:outline-[#0ea5e9]"
+                  className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline break-all focus-visible:outline-[#FF5A00]"
                   aria-label="Send us an email"
                 >
                   {site.email}
@@ -81,21 +81,21 @@ export default function Footer() {
                   href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello AI Biz Champ team, I want to inquire about your services.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--muted-lt)] text-sm hover:text-[#25D366] transition-colors no-underline focus-visible:outline-[var(--accent)]"
+                  className="text-[#F7E4C8] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
                   aria-label={`Chat with us on WhatsApp at ${site.phone}`}
                 >
-                  WhatsApp: <span className="text-[var(--paper)] font-medium">{site.phone}</span>
+                  WhatsApp: <span className="text-[#FFF4E5] font-extrabold">{site.phone}</span>
                 </a>
               </li>
             </ul>
-            <div className="flex gap-4 mt-6">
+            <div className="flex flex-wrap gap-3 mt-6">
               {Object.entries(site.social).map(([key, href]) => (
                 <a
                   key={key}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors capitalize text-xs tracking-wider focus-visible:outline-[var(--accent)]"
+                  className="text-[#FFF4E5] font-bold hover:text-[#FF5A00] border border-[#FF5A00]/70 hover:border-[#FFF4E5] px-3 py-1 rounded-full transition-colors capitalize text-sm tracking-wider focus-visible:outline-[#FF5A00]"
                   aria-label={`Follow AI Biz Champ on ${key}`}
                 >
                   {key}
@@ -106,15 +106,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <p className="text-[var(--muted)] text-xs">{footer.copyright}</p>
+        <div className="mt-16 pt-8 border-t-2 border-[#FF5A00]/45 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <p className="text-[#F7E4C8] font-bold text-sm">{footer.copyright}</p>
           <nav aria-label="Legal navigation">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 list-none">
               {footer.legal.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[var(--muted)] text-xs hover:text-[var(--accent)] transition-colors no-underline focus-visible:outline-[var(--accent)]"
+                    className="text-[#FFF4E5] font-bold text-sm hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
                   >
                     {item.label}
                   </Link>

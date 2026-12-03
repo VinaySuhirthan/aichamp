@@ -14,10 +14,16 @@ interface AccordionProps {
 
 export default function Accordion({ items, variant = "dark" }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openHeight, setOpenHeight] = useState<number>(200);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+    if (openIndex === index) {
+      setOpenIndex(null);
+    } else {
+      setOpenHeight(contentRefs.current[index]?.scrollHeight ?? 200);
+      setOpenIndex(index);
+    }
   };
 
   const isDark = variant === "dark";
@@ -63,9 +69,7 @@ export default function Accordion({ items, variant = "dark" }: AccordionProps) {
               aria-labelledby={triggerId}
               className="accordion-content"
               style={{
-                maxHeight: isOpen
-                  ? `${contentRefs.current[i]?.scrollHeight ?? 200}px`
-                  : "0",
+                maxHeight: isOpen ? `${openHeight}px` : "0",
               }}
             >
               <div

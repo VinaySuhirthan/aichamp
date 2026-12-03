@@ -27,28 +27,28 @@ export default function HeroCanvas() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // cap DPR
     renderer.setSize(width, height);
-    renderer.setClearColor(0xfaf7f0, 0);
+    renderer.setClearColor(0x090909, 0);
     mount.appendChild(renderer.domElement);
 
     // ── World Group ───────────────────────────────────────
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // 1. Primary Neural Wireframe Sphere
+    // 1. Primary Neural Wireframe Sphere (Fanta Orange)
     const sphereGeo = new THREE.IcosahedronGeometry(1.25, 2);
     const sphereMat = new THREE.MeshBasicMaterial({
-      color: 0x0284c7,
+      color: 0xff5a00,
       wireframe: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.7,
     });
     const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
     worldGroup.add(sphereMesh);
 
-    // 2. Outer Concentric Cage
+    // 2. Outer Concentric Cage (Vanilla Cream)
     const outerGeo = new THREE.IcosahedronGeometry(1.65, 1);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xfff4e5,
       wireframe: true,
       transparent: true,
       opacity: 0.42,
@@ -56,12 +56,12 @@ export default function HeroCanvas() {
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     worldGroup.add(outerMesh);
 
-    // 3. Glowing Node Points on Vertices
+    // 3. Glowing Node Points on Vertices (Fanta Orange)
     const nodeGeo = new THREE.BufferGeometry();
     nodeGeo.setAttribute("position", sphereGeo.attributes.position.clone());
     const nodeMat = new THREE.PointsMaterial({
-      color: 0x0ea5e9,
-      size: 0.055,
+      color: 0xff5a00,
+      size: 0.06,
       transparent: true,
       opacity: 0.95,
       sizeAttenuation: true,
@@ -86,10 +86,10 @@ export default function HeroCanvas() {
       waveBaseR[i] = Math.sqrt(x * x + y * y);
     }
     const waveMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xff7a2e,
       wireframe: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.34,
     });
     const waveMesh = new THREE.Mesh(waveGeo, waveMat);
     waveMesh.position.set(0, -0.15, -0.5);
@@ -98,12 +98,12 @@ export default function HeroCanvas() {
     worldGroup.add(waveMesh);
 
     // 5. Orbital Ring 1 — static geometry, no per-vertex ripple
-    const ring1Geo = new THREE.TorusGeometry(1.85, 0.015, 8, 64);
+    const ring1Geo = new THREE.TorusGeometry(1.85, 0.016, 8, 64);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0x0ea5e9,
+      color: 0xff5a00,
       wireframe: true,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
     });
     const ring1Mesh = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1Mesh.rotation.x = Math.PI / 4;
@@ -111,12 +111,12 @@ export default function HeroCanvas() {
     worldGroup.add(ring1Mesh);
 
     // 6. Orbital Ring 2
-    const ring2Geo = new THREE.TorusGeometry(2.15, 0.012, 8, 64);
+    const ring2Geo = new THREE.TorusGeometry(2.15, 0.013, 8, 64);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x818cf8,
+      color: 0xfff4e5,
       wireframe: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
     });
     const ring2Mesh = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2Mesh.rotation.x = -Math.PI / 3.5;
@@ -137,10 +137,10 @@ export default function HeroCanvas() {
     const particlesGeo = new THREE.BufferGeometry();
     particlesGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
     const particlesMat = new THREE.PointsMaterial({
-      color: 0x0284c7,
-      size: 0.024,
+      color: 0xfff4e5,
+      size: 0.026,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.55,
       sizeAttenuation: true,
     });
     const particles = new THREE.Points(particlesGeo, particlesMat);
@@ -216,15 +216,15 @@ export default function HeroCanvas() {
       sphereMesh.scale.setScalar(pulse);
       nodePoints.scale.setScalar(pulse);
 
-      // Chromatic shift — update every 3rd frame
+      // Chromatic Fanta Orange shimmer — update every 3rd frame
       colorTick++;
       if (colorTick % 3 === 0) {
-        const hue = 0.55 + Math.sin(elapsed * 0.25) * 0.08;
-        nodeMat.color.setHSL(hue, 0.95, 0.58);
-        outerMat.color.setHSL((hue + 0.05) % 1, 0.9, 0.62);
-        waveMat.color.setHSL((hue + 0.02) % 1, 0.85, 0.65);
-        ring1Mat.color.setHSL(hue, 0.92, 0.58);
-        ring2Mat.color.setHSL((hue + 0.12) % 1, 0.88, 0.62);
+        const hue = 0.055 + Math.sin(elapsed * 0.25) * 0.015;
+        nodeMat.color.setHSL(hue, 1.0, 0.55);
+        outerMat.color.setHSL(0.09, 0.95, 0.92);
+        waveMat.color.setHSL(hue + 0.01, 0.95, 0.56);
+        ring1Mat.color.setHSL(hue, 1.0, 0.52);
+        ring2Mat.color.setHSL(0.09, 0.85, 0.9);
       }
 
       renderer.render(scene, camera);

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { site, services } from "@/content/content";
+import { site } from "@/content/content";
 
 const SYSTEM_PROMPT = `You are the official AI Assistant for "AI Biz Champ" (https://aibizchampion.com), an elite AI digital agency and technology consultancy led by Dr. G. Nalinipriya.
 
@@ -10,11 +10,11 @@ Founder & Leadership:
 - 7 patents in advanced digital domains (4 granted).
 - Recipient of international postdoctoral fellowships, global keynote speaker, and doctoral mentor.
 
-Core Services Offered (15 services across 4 pillars):
-1. Visual Design: Poster Design, Distinctive Logo Design, Personal Branding.
-2. Video & Content: Short Video Creation, Instagram Reels Creation, Vlog Creation, UGC Video Creation, Advertisement Video Production, Photorealistic AI Avatar Creation.
-3. Web & Intelligence: Modern High-Speed Website Design & Development, Conversational Chatbot Creation & Integration, Autonomous AI Agent Development & Integration.
-4. Publishing, Music & Research: E-book Creation, Publishing & Global Selling, Personalized AI Music Creation, Academic Research Paper Writing & Assistance.
+Core Services Offered (20 specialized services ONLY):
+1. Brand & Visual: Poster Design (#1), Personal Branding (#10), Logo Designing (#13).
+2. Video & AI Film: Short Video Creation (#2), Social Media Reels Creation (#3), AI Avatar Creation (#8), UGC Video Creation (#11), Ad Video Creation (#12), AI Film Making (#18).
+3. Web, Apps & AI: Website Design & Development (#4), Chatbot Creation & Integration (#6), AI Agent Development & Integration (#7), Custom ChatGPT Creation (#16), Digital Store (#17), Mobile App (#19).
+4. Content, Music & Research: Blog Creation & Maintenance (#5), E-book Creation, Publishing & Selling (#9), Personalized Music with Poem Creation & Distribution (#14), Research Paper Writing & Assistance (#15), Newsletter Making (#20).
 
 Our 4-Step Process:
 1. Discover: In-depth consultation to understand business goals and requirements.
@@ -38,7 +38,7 @@ interface ChatMessage {
 }
 
 // Comprehensive, high-precision domain knowledge engine
-function generateDomainResponse(message: string, history: ChatMessage[] = []): string {
+function generateDomainResponse(message: string, _history: ChatMessage[] = []): string {
   const q = message.toLowerCase().trim();
 
   // Greetings
@@ -50,7 +50,7 @@ function generateDomainResponse(message: string, history: ChatMessage[] = []): s
     q.startsWith("hi ") ||
     q.startsWith("hello ")
   ) {
-    return `Hello! Welcome to **AI Biz Champ**.\n\nI'm **Champ**, your AI consultant guided by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ years experience and 200+ AI tools).\n\nHow can I assist your business or project today?\n- **Explore 15 AI Services** (Design, Video, Web, AI Agents, Research)\n- **Learn about Dr. G. Nalinipriya**\n- **Project Timelines & Pricing**\n- **Book a Discovery Consultation**`;
+    return `Hello! Welcome to **AI Biz Champ**.\n\nI'm **Champ**, your AI consultant guided by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ years experience and 200+ AI tools).\n\nHow can I assist your business or project today?\n- **Explore our 20 AI Services** (Design, Video & AI Film, Web, Mobile Apps, Custom ChatGPT, Research & More)\n- **Learn about Dr. G. Nalinipriya**\n- **Project Timelines & Pricing**\n- **Book a Discovery Consultation**`;
   }
 
   // Founder / Leadership
@@ -74,33 +74,38 @@ function generateDomainResponse(message: string, history: ChatMessage[] = []): s
     q.includes("help me with") ||
     q.includes("list")
   ) {
-    return `We deliver **15 specialized AI services** organized across 4 strategic pillars:\n\n1. **Visual Design**:\n   - High-Impact Poster Design\n   - Distinctive Vector Logo Design\n   - Executive Personal Branding\n\n2. **Video & Content Creation**:\n   - Viral Short Videos & Reels\n   - YouTube & Social Vlogs\n   - Authentic UGC Videos & High-Converting Ads\n   - Photorealistic Custom AI Avatars\n\n3. **Web & Autonomous Intelligence**:\n   - Ultra-Fast Responsive Websites (Next.js / Modern Stack)\n   - Custom Conversational Chatbots with RAG\n   - Autonomous Multi-Step AI Agent Systems\n\n4. **Publishing, Music & Academic Research**:\n   - Comprehensive E-Book Creation & Global Amazon Publishing\n   - Studio-Grade AI Music Composition\n   - Peer-Reviewed Academic Research Paper Writing & Assistance\n\nWhich service pillar would you like to explore in detail?`;
+    return `We deliver **20 specialized AI services** organized across 4 core areas:\n\n1. **Brand & Visual**:\n   - Poster Design, Personal Branding, Logo Designing\n\n2. **Video & AI Film**:\n   - Short Video Creation, Social Media Reels Creation, AI Avatar Creation, UGC Video Creation, Ad Video Creation, AI Film Making\n\n3. **Web, Apps & AI**:\n   - Website Design & Development, Chatbot Creation & Integration, AI Agent Development & Integration, Custom ChatGPT Creation, Digital Store, Mobile App\n\n4. **Content, Music & Research**:\n   - Blog Creation & Maintenance, E-book Creation, Publishing & Selling, Personalized Music (with Poem Creation & Distribution), Research Paper Writing & Assistance, Newsletter Making\n\nWhich service would you like to explore in detail?`;
   }
 
-  // Web & AI Agents / Chatbots
+  // Web, Mobile App, Digital Store, Custom ChatGPT & AI Agents
   if (
     q.includes("agent") ||
     q.includes("chatbot") ||
+    q.includes("chatgpt") ||
+    q.includes("gpt") ||
     q.includes("bot") ||
     q.includes("website") ||
     q.includes("web") ||
+    q.includes("mobile") ||
+    q.includes("app") ||
+    q.includes("store") ||
     q.includes("software") ||
     q.includes("automation")
   ) {
-    return `Our **Web and Intelligence Solutions** empower modern businesses with automated scale:\n\n- **Modern Websites**: Ultra-fast Next.js architecture, fluid GSAP micro-animations, mobile optimization, and SEO excellence.\n- **Custom AI Chatbots**: Domain-specific conversational assistants trained directly on your business knowledge with zero hallucinations.\n- **Autonomous AI Agents**: Multi-agent orchestration to automate CRM lead qualification, scheduling, customer queries, and multi-step workflows.\n\nWould you like to book a free discovery call to discuss scoping an AI agent or website for your project?`;
+    return `Our **Web, Apps & AI Solutions** empower modern businesses with automated scale:\n\n- **Website Design & Development** & **Digital Store**: High-speed websites and automated digital product storefronts.\n- **Mobile App**: Cross-platform iOS & Android apps integrated with clean UX and AI features.\n- **Chatbot Creation & Integration** & **Custom ChatGPT Creation**: Bespoke conversational assistants trained on your business knowledge.\n- **AI Agent Development & Integration**: Multi-step autonomous workflow orchestration.\n\nWould you like to book a free discovery call to scope your project?`;
   }
 
-  // Video, Reels, Avatars
+  // Video, Reels, Avatars, UGC, Ads, AI Film Making
   if (
     q.includes("video") ||
     q.includes("reel") ||
     q.includes("avatar") ||
-    q.includes("vlog") ||
+    q.includes("film") ||
     q.includes("ugc") ||
     q.includes("ad") ||
     q.includes("instagram")
   ) {
-    return `Our **Video & Content Studio** utilizes state-of-the-art generative video models to create captivating media:\n\n- **Short Videos & Instagram Reels**: High-retention visual hooks, dynamic pacing, auto-captions, and trending soundscapes.\n- **Photorealistic AI Avatars**: Professional digital twins for founder announcements, multilingual tutorials, and training videos without studio cameras.\n- **UGC & Conversion Ads**: Authentic user-generated style creatives designed specifically to lower customer acquisition costs.\n\nTurnaround for video packages is typically **3–5 business days**.`;
+    return `Our **Video & AI Film Studio** delivers high-retention generative media:\n\n- **Short Video & Social Media Reels Creation**: High-retention hooks, dynamic pacing, and kinetic captions.\n- **AI Avatar Creation**: Photorealistic digital presenters and spokespersons.\n- **UGC Video Creation** & **Ad Video Creation**: Authentic creator-style and performance ad creatives.\n- **AI Film Making**: Cinema-grade 4K visual storytelling and sound mastering.\n\nTurnaround for video packages is typically **3–5 business days**.`;
   }
 
   // Research & Academic Paper Assistance
@@ -117,7 +122,7 @@ function generateDomainResponse(message: string, history: ChatMessage[] = []): s
     return `Under the direct mentorship of **Dr. G. Nalinipriya** (Doctoral Supervisor & Senior IT Professor), our **Academic Research Assistance** includes:\n\n- Comprehensive literature review synthesis and novelty formulation.\n- Mathematical modeling, experimental design, and empirical methodology guidance.\n- Manuscript structuring conforming to IEEE, Springer, Elsevier, and Scopus standards.\n- Plagiarism check and academic rigor verification.\n\nFeel free to scroll down to our **Contact Section** to submit your research inquiry!`;
   }
 
-  // E-books & Music
+  // Blogs, Newsletters, E-books & Personalized Music
   if (
     q.includes("ebook") ||
     q.includes("e-book") ||
@@ -125,9 +130,12 @@ function generateDomainResponse(message: string, history: ChatMessage[] = []): s
     q.includes("publish") ||
     q.includes("amazon") ||
     q.includes("music") ||
-    q.includes("song")
+    q.includes("poem") ||
+    q.includes("song") ||
+    q.includes("blog") ||
+    q.includes("newsletter")
   ) {
-    return `We provide end-to-end publishing and creative audio:\n\n- **E-Book Creation & Publishing**: Ideation, chapter drafting, formatting, cover design, and listing on Amazon KDP.\n- **Personalized AI Music**: Custom royalty-free background tracks, corporate theme music, podcasts intros, and ambient soundscapes.\n\nWould you like guidance on publishing an e-book or composing audio assets?`;
+    return `We provide complete content, music, and publishing solutions:\n\n- **Blog Creation & Maintenance** & **Newsletter Making**: Consistent articles and high-engagement email newsletters.\n- **E-book Creation, Publishing & Selling**: Manuscript structuring, interior formatting, vector covers, and global platform sales.\n- **Personalized Music (with Poem Creation & Distribution)**: Custom poems paired with original AI-composed tracks and platform distribution.\n\nWould you like guidance on any of these services?`;
   }
 
   // Pricing & Timeline
@@ -218,7 +226,7 @@ export async function POST(req: NextRequest) {
             });
           }
         }
-      } catch (err: any) {
+      } catch {
         // Fall through immediately to domain intelligence engine
       }
     }
@@ -229,12 +237,12 @@ export async function POST(req: NextRequest) {
       reply,
       source: "ai-biz-champ-intelligence",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Chat API error:", error);
     return NextResponse.json(
       {
         reply:
-          "Hello! I'm Champ, your AI consultant at AI Biz Champ. Feel free to ask about our 15 AI services, Dr. G. Nalinipriya's leadership, pricing, or scroll to the Contact Section below to book a consultation!",
+          "Hello! I'm Champ, your AI consultant at AI Biz Champ. Feel free to ask about our 20 AI services, Dr. G. Nalinipriya's leadership, pricing, or scroll to the Contact Section below to book a consultation!",
         source: "resilient-fallback",
       },
       { status: 200 }

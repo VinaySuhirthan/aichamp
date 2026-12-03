@@ -39,11 +39,11 @@ export const hero = {
 
 export const services = {
   intro:
-    "We offer a curated suite of AI-enhanced services — each one delivered with precision, craft, and a commitment to measurable quality.",
+    "We offer a curated suite of 20 AI-powered services — each one delivered with precision, craft, and a commitment to measurable quality.",
   categories: [
     {
       id: "visual-design",
-      label: "Visual Design",
+      label: "Brand & Visual",
       number: "01",
       items: [
         {
@@ -54,24 +54,24 @@ export const services = {
             "Striking, print-ready posters crafted with AI-assisted composition and human-directed art.",
         },
         {
-          id: "logo-design",
-          number: "01.2",
-          name: "Logo Design",
-          description:
-            "Distinctive brand marks built on strategic thinking and typographic precision.",
-        },
-        {
           id: "personal-branding",
-          number: "01.3",
+          number: "01.2",
           name: "Personal Branding",
           description:
             "A coherent visual identity system that communicates your expertise at every touchpoint.",
+        },
+        {
+          id: "logo-design",
+          number: "01.3",
+          name: "Logo Designing",
+          description:
+            "Distinctive brand marks built on strategic thinking and typographic precision.",
         },
       ],
     },
     {
       id: "video-content",
-      label: "Video and Content",
+      label: "Video & AI Film",
       number: "02",
       items: [
         {
@@ -84,16 +84,16 @@ export const services = {
         {
           id: "reels",
           number: "02.2",
-          name: "Instagram Reels Creation",
+          name: "Social Media Reels Creation",
           description:
             "Trend-aware, visually compelling Reels that drive organic reach and engagement.",
         },
         {
-          id: "vlog",
+          id: "ai-avatar",
           number: "02.3",
-          name: "Vlog Creation",
+          name: "AI Avatar Creation",
           description:
-            "Narrative-driven vlogs with professional editing, pacing, and brand consistency.",
+            "Photorealistic AI presenters and spokespersons for scalable, consistent content delivery.",
         },
         {
           id: "ugc",
@@ -105,79 +105,107 @@ export const services = {
         {
           id: "ad-video",
           number: "02.5",
-          name: "Advertisement Video Production",
+          name: "Ad Video Creation",
           description:
             "Performance-focused ad videos designed for clarity, emotion, and measurable response.",
         },
         {
-          id: "ai-avatar",
+          id: "ai-film",
           number: "02.6",
-          name: "AI Avatar Creation",
+          name: "AI Film Making",
           description:
-            "Photorealistic AI presenters and spokespersons for scalable, consistent content delivery.",
+            "Cinematic AI film production with consistent direction, sound design, and 4K visual storytelling.",
         },
       ],
     },
     {
       id: "web-intelligence",
-      label: "Web and Intelligence",
+      label: "Web, Apps & AI",
       number: "03",
       items: [
         {
           id: "web-dev",
           number: "03.1",
-          name: "Website Design and Development",
+          name: "Website Design & Development",
           description:
             "Fast, accessible, conversion-optimised websites built on modern architecture.",
         },
         {
           id: "chatbot",
           number: "03.2",
-          name: "Chatbot Creation and Integration",
+          name: "Chatbot Creation & Integration",
           description:
             "Custom conversational AI embedded into your existing platforms and workflows.",
         },
         {
           id: "ai-agent",
           number: "03.3",
-          name: "AI Agent Development and Integration",
+          name: "AI Agent Development & Integration",
           description:
             "Autonomous AI agents that handle complex, multi-step tasks across your business.",
+        },
+        {
+          id: "custom-chatgpt",
+          number: "03.4",
+          name: "Custom ChatGPT Creation",
+          description:
+            "Tailored ChatGPT assistants trained on your knowledge base, SOPs, and workflows.",
+        },
+        {
+          id: "digital-store",
+          number: "03.5",
+          name: "Digital Store",
+          description:
+            "Turnkey digital product storefronts with secure checkout and automated delivery.",
+        },
+        {
+          id: "mobile-app",
+          number: "03.6",
+          name: "Mobile App",
+          description:
+            "Cross-platform iOS and Android mobile apps powered by clean UX and AI capabilities.",
         },
       ],
     },
     {
       id: "publishing-music-research",
-      label: "Publishing, Music and Research",
+      label: "Content, Music & Research",
       number: "04",
       items: [
         {
-          id: "ebook",
+          id: "blog",
           number: "04.1",
-          name: "E-book Creation",
+          name: "Blog Creation & Maintenance",
           description:
-            "Professionally designed and formatted e-books that reflect your authority on any subject.",
+            "Consistent, well-researched blog writing, formatting, and ongoing editorial maintenance.",
         },
         {
-          id: "publishing",
+          id: "ebook",
           number: "04.2",
-          name: "Publishing and Selling",
+          name: "E-book Creation, Publishing & Selling",
           description:
-            "End-to-end support from manuscript to live distribution across major platforms.",
+            "End-to-end e-book creation, interior formatting, cover design, and global sales distribution.",
         },
         {
           id: "music",
           number: "04.3",
-          name: "Personalized Music Creation",
+          name: "Personalized Music (with Poem Creation & Distribution)",
           description:
-            "Original, custom AI-composed music tailored to brand identity, content, or events.",
+            "Original AI-composed music paired with personalized poem writing and platform distribution.",
         },
         {
           id: "research",
           number: "04.4",
-          name: "Research Paper Writing and Assistance",
+          name: "Research Paper Writing & Assistance",
           description:
             "Expert guidance and writing support for academic papers, conference submissions, and journals.",
+        },
+        {
+          id: "newsletter",
+          number: "04.5",
+          name: "Newsletter Making",
+          description:
+            "Custom-designed, high-engagement email newsletters crafted to nurture and grow subscribers.",
         },
       ],
     },
@@ -407,27 +435,32 @@ export const contact = {
   intro:
     "Describe your project and we will respond with a considered proposal — not a generic quote.",
   serviceOptions: [
-    "AI Exam Tutor & Academic Coach",
-    "E-Book Creation & Global Publishing",
-    "YouTube Channel Growth & Automation",
-    "AI SEO & Google Search Dominance",
-    "Online AI Masterclasses & Courses",
-    "Website Design and Development",
-    "Dedicated 1-on-1 AI Mentorship",
-    "Short Video & Viral Reels Creation",
-    "Chatbot Creation and Integration",
-    "AI Agent Development and Integration",
-    "AI Avatar Creation",
     "Poster Design",
-    "Logo Design",
+    "Short Video Creation",
+    "Social Media Reels Creation",
+    "Website Design & Development",
+    "Blog Creation & Maintenance",
+    "Chatbot Creation & Integration",
+    "AI Agent Development & Integration",
+    "AI Avatar Creation",
+    "E-book Creation, Publishing & Selling",
     "Personal Branding",
-    "Research Paper Writing and Assistance",
+    "UGC Video Creation",
+    "Ad Video Creation",
+    "Logo Designing",
+    "Personalized Music (with Poem Creation & Distribution)",
+    "Research Paper Writing & Assistance",
+    "Custom ChatGPT Creation",
+    "Digital Store",
+    "AI Film Making",
+    "Mobile App",
+    "Newsletter Making",
     "Other",
   ],
 };
 
 export const stats = [
-  { value: 15, suffix: "+", label: "Services Offered" },
+  { value: 20, suffix: "", label: "Services Offered" },
   { value: 50, suffix: "+", label: "Projects Delivered" },
   { value: 10, suffix: "+", label: "Years of Academic Experience" },
   { value: 100, suffix: "%", label: "Human-Directed Output" },

@@ -116,7 +116,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="py-16 md:py-20 bg-[#faf7f0] relative overflow-hidden border-t border-[#e8dfd3]"
+      className="py-16 md:py-20 bg-[#0C0C0C] relative overflow-hidden border-t-2 border-[#FF5A00]/75"
       aria-labelledby="about-heading"
     >
       {/* ── 1. Floating 3D Gradient Bubbles (Gliding Along Outer Borders) ── */}
@@ -180,11 +180,11 @@ export default function About() {
           <div className="md:col-span-4 lg:col-span-4 flex flex-col items-center md:items-start">
             <div
               ref={imgRef}
-              className="group relative w-[220px] sm:w-[260px] h-[290px] sm:h-[340px] rounded-2xl overflow-hidden p-1.5 bg-gradient-to-b from-[#38bdf8]/40 via-[#e8dfd3] to-white shadow-[0_16px_36px_rgba(2,132,199,0.15)] transition-all duration-500 hover:shadow-[0_24px_50px_rgba(2,132,199,0.25)] hover:-translate-y-1.5 cursor-pointer"
+              className="group relative w-[220px] sm:w-[260px] h-[290px] sm:h-[340px] rounded-2xl overflow-hidden p-1.5 bg-gradient-to-b from-[#FF5A00] via-[#FF8533] to-[#FFF4E5] border-2 border-[#FF5A00] shadow-[0_16px_38px_rgba(255,90,0,0.35)] transition-all duration-500 hover:shadow-[0_24px_54px_rgba(255,90,0,0.55)] hover:-translate-y-1.5 cursor-pointer"
               role="img"
               aria-label={about.portrait.alt}
             >
-              <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#f4efe6]">
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#141414]">
                 <Image
                   src={about.portrait.src}
                   alt={about.portrait.alt}
@@ -197,28 +197,28 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-300" />
 
                 {/* Floating identity badge */}
-                <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-[#e8dfd3] flex items-center justify-between shadow-lg">
+                <div className="absolute bottom-3 left-3 right-3 bg-[#141414]/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border-2 border-[#FF5A00] flex items-center justify-between shadow-lg">
                   <div>
-                    <p className="text-[12px] font-bold text-[#0c192c] leading-tight">Dr. G. Nalinipriya</p>
-                    <p className="text-[9.5px] text-[#0284c7] tracking-wider uppercase font-mono font-semibold">Founder & AI Specialist</p>
+                    <p className="text-sm font-black text-[#FFF4E5] leading-tight">Dr. G. Nalinipriya</p>
+                    <p className="text-[11px] text-[#FF8533] tracking-wider uppercase font-mono font-extrabold">Founder & AI Specialist</p>
                   </div>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0284c7] animate-pulse" title="Active Practice" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-pulse" title="Active Practice" />
                 </div>
               </div>
             </div>
 
             {/* Elevated Interactive Credentials */}
-            <div className="w-full max-w-[280px] mt-8 space-y-2.5" aria-label="Credentials">
+            <div className="w-full max-w-[300px] mt-8 space-y-3" aria-label="Credentials">
               {about.credentials.map((cred, ci) => (
                 <div
                   key={cred.label}
-                  className="group/cred p-3 rounded-xl bg-white/95 border border-[#e8dfd3] hover:border-[#0284c7]/50 hover:bg-white hover:shadow-[0_4px_16px_rgba(2,132,199,0.12)] transition-all duration-300"
+                  className="group/cred p-3.5 rounded-xl bg-[#141414]/95 border-2 border-[#FF5A00]/75 hover:border-[#FFF4E5] hover:bg-[#1C1C1C] hover:shadow-[0_6px_22px_rgba(255,90,0,0.35)] transition-all duration-300"
                 >
-                  <p className="text-[10px] tracking-wider uppercase text-[#0284c7] font-mono font-bold flex items-center justify-between mb-1">
+                  <p className="text-xs tracking-wider uppercase text-[#FF8533] font-mono font-black flex items-center justify-between mb-1">
                     <span>{cred.label}</span>
-                    <span className="text-[#94a3b8] text-[9px] font-sans">0{ci + 1}</span>
+                    <span className="text-[#FFF4E5] text-[11px] font-sans font-extrabold">0{ci + 1}</span>
                   </p>
-                  <p className="text-[#0c192c] text-xs sm:text-[13px] font-bold leading-snug">{cred.value}</p>
+                  <p className="text-[#FFF4E5] text-sm sm:text-base font-extrabold leading-snug">{cred.value}</p>
                 </div>
               ))}
             </div>
@@ -226,26 +226,26 @@ export default function About() {
 
           {/* Text column */}
           <div ref={textRef} className="md:col-span-8 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0ea5e9]/30 bg-white text-[#0284c7] text-[11px] font-sans font-semibold tracking-wider uppercase mb-3 shadow-xs about-reveal">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-sans font-black tracking-wider uppercase mb-3 shadow-[0_0_16px_rgba(255,90,0,0.3)] about-reveal">
+              <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
               <span>ABOUT THE FOUNDER</span>
             </div>
 
             <h2
               id="about-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0c192c] font-medium tracking-tight mb-2 about-reveal leading-tight"
+              className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#FFF4E5] font-black tracking-tight mb-2 about-reveal leading-tight"
             >
               {about.name}
             </h2>
-            <p className="text-[#0284c7] text-xs sm:text-sm tracking-wider uppercase font-mono font-semibold mb-6 about-reveal">
+            <p className="text-[#FF8533] text-sm sm:text-base tracking-wider uppercase font-mono font-black mb-6 about-reveal">
               {about.title}
             </p>
 
-            <div className="max-w-[720px] space-y-4">
+            <div className="max-w-[740px] space-y-4">
               {about.bio.map((para, i) => (
                 <p
                   key={i}
-                  className="text-[#475569] text-sm sm:text-[15px] about-reveal leading-relaxed"
+                  className="text-[#F7E4C8] text-base sm:text-lg font-semibold about-reveal leading-relaxed"
                 >
                   {para}
                 </p>
@@ -255,11 +255,11 @@ export default function About() {
             <div className="about-reveal mt-8">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-sans font-bold text-xs tracking-wider uppercase shadow-[0_4px_18px_rgba(2,132,199,0.35)] hover:shadow-[0_8px_25px_rgba(2,132,199,0.45)] hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] hover:opacity-95 text-[#FFF4E5] border-2 border-[#FFF4E5] font-sans font-black text-sm tracking-wider uppercase shadow-[0_4px_24px_rgba(255,90,0,0.45)] hover:shadow-[0_8px_32px_rgba(255,90,0,0.7)] hover:-translate-y-0.5 transition-all duration-300"
                 aria-label="Book a consultation with Dr. G. Nalinipriya"
               >
                 <span>Book a Consultation</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </a>
@@ -268,7 +268,7 @@ export default function About() {
         </div>
 
         {/* Global Impact Photo Showcase: All 18 Photos in Refined Archive Gallery */}
-        <div className="border-t border-[#e8dfd3] mt-12 md:mt-16 pt-8 md:pt-10 relative">
+        <div className="border-t-2 border-[#FF5A00]/60 mt-12 md:mt-16 pt-8 md:pt-10 relative">
           {/* Subtle Ambient Light Ribbon Behind Gallery */}
           <div className="absolute inset-x-0 -top-6 h-48 pointer-events-none z-0 overflow-hidden">
             <div className="animate-drift-2 absolute -left-10 top-0 w-[450px] h-[180px] rounded-full ambient-glow-cyan opacity-80" />
@@ -277,15 +277,15 @@ export default function About() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 relative z-10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0ea5e9]/40 bg-white text-[#0c192c] text-[10px] font-mono tracking-widest uppercase mb-2.5 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-mono font-black tracking-widest uppercase mb-2.5 shadow-[0_0_16px_rgba(255,90,0,0.3)]">
+                <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
                 <span>ARCHIVE & GLOBAL HONORS</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#0c192c] font-medium tracking-tight">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFF4E5] font-black tracking-tight">
                 Global Keynotes, Research & Academic Honors
               </h3>
             </div>
-            <p className="text-[#475569] text-xs sm:text-sm max-w-md font-sans leading-relaxed">
+            <p className="text-[#F7E4C8] text-sm sm:text-base font-semibold max-w-md font-sans leading-relaxed">
               International keynotes, doctoral mentoring summits, and international fellowships across 18 archival moments. Click any moment to view full details.
             </p>
           </div>
@@ -299,7 +299,7 @@ export default function About() {
               <div
                 key={item.id}
                 onClick={() => setSelectedPhoto(item.id)}
-                className="photo-card group relative aspect-[4/3] min-h-[120px] sm:min-h-[135px] md:min-h-[150px] rounded-xl overflow-hidden border border-[#e8dfd3] bg-white cursor-pointer transition-all duration-300 hover:border-[#0284c7] hover:shadow-[0_12px_28px_rgba(2,132,199,0.2)] hover:-translate-y-1 shadow-xs"
+                className="photo-card group relative aspect-[4/3] min-h-[120px] sm:min-h-[135px] md:min-h-[150px] rounded-xl overflow-hidden border-2 border-[#FF5A00]/75 bg-[#141414] cursor-pointer transition-all duration-300 hover:border-[#FFF4E5] hover:shadow-[0_12px_28px_rgba(255,90,0,0.45)] hover:-translate-y-1 shadow-xs"
                 role="button"
                 tabIndex={0}
                 aria-label={`View photo ${item.id}: ${item.alt}`}
@@ -319,18 +319,18 @@ export default function About() {
                   priority={idx < 6}
                   loading={idx < 6 ? "eager" : "lazy"}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c192c]/80 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity duration-300" />
 
                 {/* Index Pill */}
                 <div className="absolute top-2 left-2 z-10">
-                  <span className="font-mono text-[9px] font-semibold text-white bg-[#0c192c]/80 backdrop-blur-md px-1.5 py-0.5 rounded border border-white/10 group-hover:border-[#38bdf8]/60 transition-colors">
+                  <span className="font-mono text-xs font-black text-[#FFF4E5] bg-[#141414]/90 backdrop-blur-md px-2 py-0.5 rounded border border-[#FF5A00]/80 group-hover:border-[#FFF4E5] transition-colors">
                     #{item.id < 10 ? `0${item.id}` : item.id}
                   </span>
                 </div>
 
                 {/* Hover zoom indicator */}
                 <div className="absolute bottom-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-[11px] font-bold shadow-md shadow-[#0284c7]/40">
+                  <span className="w-7 h-7 rounded-full bg-[#FF5A00] text-[#FFF4E5] border border-[#FFF4E5] flex items-center justify-center text-xs font-black shadow-md shadow-[#FF5A00]/50">
                     ↗
                   </span>
                 </div>
@@ -343,20 +343,20 @@ export default function About() {
       {/* Lightbox Modal */}
       {selectedPhoto && activePhotoObj && (
         <div
-          className="fixed inset-0 z-50 bg-[#0c192c]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setSelectedPhoto(null)}
           role="dialog"
           aria-modal="true"
           aria-label="Image viewer"
         >
           <div
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-white/20"
+            className="relative max-w-4xl w-full bg-[#141414] rounded-2xl overflow-hidden shadow-2xl border-2 border-[#FF5A00]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={() => setSelectedPhoto(null)}
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/90 transition-colors"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#090909] text-[#FFF4E5] border-2 border-[#FF5A00] flex items-center justify-center shadow-lg hover:bg-[#FF5A00] hover:border-[#FFF4E5] hover:scale-105 transition-all text-base font-black"
               aria-label="Close dialog"
             >
               ✕
@@ -365,14 +365,14 @@ export default function About() {
             {/* Navigation Buttons */}
             <button
               onClick={handlePrev}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0c192c] flex items-center justify-center shadow-lg hover:bg-white hover:scale-105 transition-all text-lg font-bold"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#141414]/95 text-[#FFF4E5] border-2 border-[#FF5A00] flex items-center justify-center shadow-lg hover:bg-[#FF5A00] hover:border-[#FFF4E5] hover:scale-105 transition-all text-xl font-black"
               aria-label="Previous image"
             >
               ‹
             </button>
             <button
               onClick={handleNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0c192c] flex items-center justify-center shadow-lg hover:bg-white hover:scale-105 transition-all text-lg font-bold"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#141414]/95 text-[#FFF4E5] border-2 border-[#FF5A00] flex items-center justify-center shadow-lg hover:bg-[#FF5A00] hover:border-[#FFF4E5] hover:scale-105 transition-all text-xl font-black"
               aria-label="Next image"
             >
               ›
@@ -391,16 +391,15 @@ export default function About() {
             </div>
 
             {/* Modal Info Footer */}
-            <div className="p-4 sm:p-5 bg-white border-t border-[#e8dfd3] flex items-center justify-between">
-              <div>
-                <p className="font-mono text-xs text-[#0284c7] font-semibold uppercase">
+            <div className="p-4 sm:p-5 bg-[#141414] border-t-2 border-[#FF5A00]/75 flex items-center justify-between"><div>
+                <p className="font-mono text-sm text-[#FF8533] font-black uppercase">
                   Archival Moment #{activePhotoObj.id} of {about.gallery.length}
                 </p>
-                <p className="text-sm sm:text-base font-bold text-[#0c192c] mt-0.5">
+                <p className="text-base sm:text-lg font-extrabold text-[#FFF4E5] mt-0.5">
                   {activePhotoObj.alt}
                 </p>
               </div>
-              <span className="text-xs text-[#64748b] font-mono">
+              <span className="text-sm font-bold text-[#F7E4C8] font-mono">
                 {activePhotoObj.id} / {about.gallery.length}
               </span>
             </div>

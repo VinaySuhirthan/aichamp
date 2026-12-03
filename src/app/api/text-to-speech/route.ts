@@ -59,10 +59,11 @@ export async function POST(req: NextRequest) {
         "Content-Length": audioBuffer.byteLength.toString(),
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Text-to-speech route error:", error);
+    const message = error instanceof Error ? error.message : "Failed to generate speech.";
     return NextResponse.json(
-      { error: error?.message || "Failed to generate speech." },
+      { error: message },
       { status: 500 }
     );
   }

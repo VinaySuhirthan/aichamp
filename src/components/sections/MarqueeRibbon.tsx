@@ -23,7 +23,7 @@ const stats = [
 
 export default function MarqueeRibbon() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#faf7f0] via-[#ffffff] to-[#faf7f0] border-y border-[#e8dfd3] py-8 sm:py-12 select-none">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#090909] via-[#101010] to-[#090909] border-y-2 border-[#FF5A00]/75 py-8 sm:py-12 select-none">
       {/* Floating 3D Bubbles on Outer Borders */}
       <Floating3DShape
         variant="sphere"
@@ -59,18 +59,18 @@ export default function MarqueeRibbon() {
           {stats.map((stat, i) => (
             <div
               key={i}
-              className="group relative p-4 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-[#e8dfd3] shadow-[0_2px_10px_rgba(12,25,44,0.03)] hover:shadow-[0_12px_28px_rgba(2,132,199,0.12)] hover:border-[#0284c7]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
+              className="group relative p-5 sm:p-6 rounded-2xl bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/80 shadow-[0_0_20px_rgba(255,90,0,0.2)] hover:shadow-[0_12px_32px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] group-hover:scale-125 transition-transform" />
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0c192c] group-hover:text-[#0284c7] transition-colors">
+                <span className="w-2 h-2 rounded-full bg-[#FF5A00] group-hover:scale-125 transition-transform" />
+                <span className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors">
                   {stat.value}
                 </span>
               </div>
-              <span className="text-xs sm:text-sm font-bold tracking-tight text-[#0c192c] mt-0.5">
+              <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#FFF4E5] mt-1">
                 {stat.label}
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748b] mt-1">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF8533] mt-1">
                 {stat.sub}
               </span>
             </div>
@@ -80,7 +80,7 @@ export default function MarqueeRibbon() {
 
       {/* Subtle Animated Divider Line */}
       <div className="relative w-full max-w-6xl mx-auto px-4 mb-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-[#0284c7]/30 to-transparent" />
+        <div className="h-[2px] bg-gradient-to-r from-transparent via-[#FF5A00]/80 to-transparent" />
       </div>
 
       {/* Bottom Tier: Infinite Luxury Capability Stream */}
@@ -89,15 +89,15 @@ export default function MarqueeRibbon() {
           {[...capabilities, ...capabilities, ...capabilities].map((item, idx) => (
             <div
               key={idx}
-              className="inline-flex items-center gap-2.5 mx-2.5 sm:mx-3 px-4 sm:px-5 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-[#e8dfd3] hover:border-[#0284c7]/60 hover:bg-white hover:shadow-[0_6px_20px_rgba(2,132,199,0.15)] hover:scale-[1.02] transition-all duration-300"
+              className="inline-flex items-center gap-2.5 mx-2.5 sm:mx-3 px-5 sm:px-6 py-3 rounded-full bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/75 hover:border-[#FFF4E5] hover:bg-[#1C1C1C] hover:shadow-[0_6px_24px_rgba(255,90,0,0.4)] hover:scale-[1.02] transition-all duration-300"
             >
-              <span className="text-xs sm:text-sm text-[#0284c7]">
+              <span className="text-sm sm:text-base text-[#FF5A00] font-bold">
                 {item.icon}
               </span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-[#0c192c]">
+              <span className="text-sm sm:text-base font-extrabold tracking-wide uppercase text-[#FFF4E5]">
                 {item.label}
               </span>
-              <span className="hidden sm:inline-block text-[10px] font-medium tracking-widest uppercase text-[#94a3b8] pl-2 border-l border-[#e2e8f0]">
+              <span className="hidden sm:inline-block text-xs font-bold tracking-widest uppercase text-[#F7E4C8] pl-2.5 border-l-2 border-[#FF5A00]/60">
                 {item.category}
               </span>
             </div>

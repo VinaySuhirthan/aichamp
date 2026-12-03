@@ -33,7 +33,7 @@ export default function Hero() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
-      
+
       tl.from(badge, { opacity: 0, y: -15, scale: 0.9, duration: 0.6 })
         .from(headline.children, { y: 25, opacity: 0, stagger: 0.1, duration: 0.7 }, "-=0.3")
         .from(sub, { opacity: 0, y: 15, duration: 0.5 }, "-=0.35")
@@ -58,49 +58,49 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="hero relative min-h-[90dvh] sm:min-h-screen flex flex-col justify-center items-center text-center overflow-hidden pt-20 sm:pt-24 pb-10 px-4 bg-[#faf7f0]"
+      className="hero relative min-h-[90dvh] sm:min-h-screen flex flex-col justify-center items-center text-center overflow-hidden pt-20 sm:pt-24 pb-10 px-4 bg-[#090909]"
       aria-label="Hero section"
     >
       {/* 3D WebGL Background Canvas with Undulating Silk Wave & Orbital Rings */}
       <HeroCanvas />
 
-      {/* ── Flowing Liquid Texture Shape 1 (Top Left Ambient Chromatic Wave) ── */}
+      {/* ── Flowing Liquid Texture Shape 1 (Top Left Ambient Fanta Orange Wave) ── */}
       <div
         className="animate-fluid-1 absolute top-[22%] left-[18%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] pointer-events-none z-0"
         style={{
-          background: "radial-gradient(circle at 40% 40%, rgba(56, 189, 248, 0.32) 0%, rgba(14, 165, 233, 0.2) 45%, transparent 75%)",
+          background: "radial-gradient(circle at 40% 40%, rgba(255, 90, 0, 0.34) 0%, rgba(255, 133, 51, 0.18) 45%, transparent 75%)",
           filter: "blur(75px)",
         }}
       />
 
-      {/* ── Flowing Liquid Texture Shape 2 (Bottom Right Ambient Violet-Cyan Wave) ── */}
+      {/* ── Flowing Liquid Texture Shape 2 (Bottom Right Ambient Vanilla Cream & Orange Wave) ── */}
       <div
         className="animate-fluid-2 absolute top-[68%] right-[16%] translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] pointer-events-none z-0"
         style={{
-          background: "radial-gradient(circle at 60% 60%, rgba(129, 140, 248, 0.28) 0%, rgba(56, 189, 248, 0.18) 50%, transparent 75%)",
+          background: "radial-gradient(circle at 60% 60%, rgba(255, 90, 0, 0.28) 0%, rgba(255, 244, 229, 0.16) 50%, transparent 75%)",
           filter: "blur(80px)",
         }}
       />
 
-      {/* Antigravity Minimal RGB Prismatic Aura */}
+      {/* Antigravity Prismatic Aura - Fanta Orange / Vanilla Cream */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] sm:w-[700px] sm:h-[700px] rounded-full pointer-events-none z-0"
         style={{
-          background: "conic-gradient(from var(--rgb-angle, 0deg), rgba(56, 189, 248, 0.22) 0%, rgba(129, 140, 248, 0.18) 25%, rgba(192, 132, 252, 0.15) 50%, rgba(244, 114, 182, 0.18) 75%, rgba(56, 189, 248, 0.22) 100%)",
+          background: "conic-gradient(from var(--rgb-angle, 0deg), rgba(255, 90, 0, 0.28) 0%, rgba(255, 133, 51, 0.22) 25%, rgba(255, 244, 229, 0.24) 50%, rgba(255, 90, 0, 0.22) 75%, rgba(255, 90, 0, 0.28) 100%)",
           filter: "blur(90px)",
           animation: "rgb-rotate 14s linear infinite",
         }}
       />
-      
+
       {/* Subtle bottom fade */}
       <div
         className="absolute bottom-0 inset-x-0 h-28 pointer-events-none z-0"
         style={{
-          background: "linear-gradient(to top, #faf7f0 0%, rgba(250,247,240,0.6) 60%, transparent 100%)",
+          background: "linear-gradient(to top, #090909 0%, rgba(9,9,9,0.78) 60%, transparent 100%)",
         }}
       />
 
-            {/* ── 3D Decorative Floating Gradient Bubbles on Outer Borders ── */}
+      {/* ── 3D Decorative Floating Gradient Bubbles on Outer Borders ── */}
       <Floating3DShape
         variant="sphere"
         theme="cyan"
@@ -141,13 +141,13 @@ export default function Hero() {
 
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-[1000px] mx-auto flex flex-col items-center">
-        {/* Top Floating Category Badge with Antigravity RGB Halo */}
+        {/* Top Floating Category Badge with Bright Orange Outline */}
         <div
           ref={badgeRef}
-          className="rgb-border-pill rgb-soft-glow inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md mb-3 sm:mb-4 shadow-[0_4px_16px_rgba(2,132,199,0.12)] cursor-default select-none"
+          className="rgb-border-pill rgb-soft-glow inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#141414]/95 backdrop-blur-md mb-4 shadow-[0_4px_22px_rgba(255,90,0,0.4)] cursor-default select-none border-2 border-[#FF5A00]"
         >
-          <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#c084fc] shadow-[0_0_12px_#38bdf8] animate-pulse" />
-          <span className="text-xs font-bold tracking-wider uppercase text-[#0c192c]">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] shadow-[0_0_12px_#FF5A00] animate-pulse" />
+          <span className="text-sm font-black tracking-wider uppercase text-[#FFF4E5]">
             AI Biz Champ
           </span>
         </div>
@@ -157,16 +157,16 @@ export default function Hero() {
           ref={headlineRef}
           className="font-sans font-black tracking-[-0.025em] uppercase leading-[0.98] flex flex-col items-center select-none"
         >
-          <span className="block text-3xl sm:text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-black via-[#091e3a] to-[#034ea2] bg-clip-text text-transparent pb-0.5">
+          <span className="block text-4xl sm:text-6xl md:text-7xl font-black text-[#FFF4E5] pb-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             Empowering The
           </span>
-          
-          {/* High-Impact Vibrant Gradient Filled NEXT-GEN */}
-          <span className="brand-gradient-fill block text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-black tracking-tight my-0.5 sm:my-1 bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#2563eb] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(2,132,199,0.25)] pb-1" style={{ WebkitTextStroke: "0px transparent" }}>
+
+          {/* High-Impact Vibrant Gradient Filled NEXT-GEN (Fanta Orange Primary) */}
+          <span className="brand-gradient-fill block text-5xl sm:text-7xl md:text-8xl lg:text-[92px] font-black tracking-tight my-1 bg-gradient-to-r from-[#FF5A00] via-[#FF8533] to-[#FFF4E5] bg-clip-text text-transparent drop-shadow-[0_6px_26px_rgba(255,90,0,0.55)] pb-1" style={{ WebkitTextStroke: "0px transparent" }}>
             NEXT-GEN
           </span>
 
-          <span className="block text-3xl sm:text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-black via-[#091e3a] to-[#034ea2] bg-clip-text text-transparent pb-0.5">
+          <span className="block text-4xl sm:text-6xl md:text-7xl font-black text-[#FFF4E5] pb-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             AI Revolution
           </span>
         </h1>
@@ -174,17 +174,17 @@ export default function Hero() {
         {/* Subtitle */}
         <p
           ref={subRef}
-          className="text-xs sm:text-sm md:text-base text-[#475569] font-medium max-w-lg mt-3 sm:mt-4 mb-5 sm:mb-6 leading-relaxed"
+          className="text-sm sm:text-base md:text-lg text-[#F7E4C8] font-bold max-w-xl mt-4 mb-6 leading-relaxed"
         >
           Pioneers in high-impact AI agents, video, and automated growth systems — led by{" "}
-          <span className="text-[#0c192c] font-bold underline decoration-[#0ea5e9]/70 underline-offset-4">Dr. G. Nalinipriya</span>, Professor & AI Specialist.
+          <span className="text-[#FFF4E5] font-black underline decoration-[#FF5A00] decoration-2 underline-offset-4">Dr. G. Nalinipriya</span>, Professor & AI Specialist.
         </p>
 
         {/* Action CTAs: Dual-Tone Actions */}
-        <div ref={ctasRef} className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div ref={ctasRef} className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={hero.cta1.href || "#services"}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#0284c7] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(2,132,199,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0ea5e9]"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5]/90 font-black text-sm sm:text-base tracking-wider uppercase transition-all duration-300 hover:scale-105 hover:shadow-[0_0_28px_rgba(255,90,0,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF4E5]"
             aria-label="Explore our services"
           >
             <span>{hero.cta1.label || "View Services"}</span>
@@ -192,7 +192,7 @@ export default function Hero() {
           </a>
           <a
             href={hero.cta2.href || "#contact"}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#0284c7]/40 bg-white/95 backdrop-blur-md text-[#0284c7] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:bg-[#e0f2fe] hover:border-[#0284c7] hover:scale-105 hover:shadow-[0_4px_16px_rgba(2,132,199,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0ea5e9]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#FF5A00] bg-[#141414]/95 backdrop-blur-md text-[#FFF4E5] font-black text-sm sm:text-base tracking-wider uppercase transition-all duration-300 hover:bg-[#FF5A00] hover:border-[#FFF4E5] hover:scale-105 hover:shadow-[0_4px_24px_rgba(255,90,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00]"
             aria-label="Book a consultation"
           >
             <span>{hero.cta2.label || "Book Consultation"}</span>

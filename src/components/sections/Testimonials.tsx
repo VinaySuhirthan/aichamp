@@ -32,7 +32,7 @@ export default function Testimonials() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="py-24 md:py-32 section--light"
+      className="py-24 md:py-32 section--light bg-[#0C0C0C] border-t-2 border-[#FF5A00]/75"
       aria-labelledby="testimonials-heading"
     >
       <div className="container">
@@ -40,10 +40,10 @@ export default function Testimonials() {
           <p className="section-label mb-4">Testimonials</p>
           <h2
             id="testimonials-heading"
-            className="font-serif text-[clamp(32px,4.5vw,58px)] text-[var(--paper)] leading-[1.2] tracking-[-0.02em] font-medium"
+            className="font-serif text-[clamp(36px,5vw,64px)] text-[#FFF4E5] leading-[1.15] tracking-[-0.02em] font-black"
           >
             What Clients{" "}
-            <em className="italic text-[var(--accent)]">Say</em>
+            <em className="italic text-[#FF5A00]">Say</em>
           </h2>
         </div>
 
@@ -54,24 +54,24 @@ export default function Testimonials() {
           {testimonials.items.map((t) => (
             <article
               key={t.id}
-              className="testimonial-card border border-[var(--border)] bg-[var(--surface-2)]/60 rounded-2xl p-8"
+              className="testimonial-card border-2 border-[#FF5A00]/80 bg-[#141414] rounded-2xl p-8 shadow-[0_0_24px_rgba(255,90,0,0.2)] hover:border-[#FFF4E5] hover:shadow-[0_0_32px_rgba(255,90,0,0.4)] transition-all duration-300"
             >
               <blockquote>
                 <div className="testimonial-quote">
-                  <p className="text-[var(--paper)] text-[15px] leading-[1.8] italic font-serif">
+                  <p className="text-[#FFF4E5] text-base sm:text-lg leading-[1.8] font-semibold italic font-serif">
                     {t.quote}
                   </p>
                 </div>
-                <footer className="mt-6 pt-6 border-t border-[var(--border)]">
-                  <p className="text-[var(--paper)] text-sm font-medium">{t.name}</p>
-                  <p className="text-[var(--muted-lt)] text-xs mt-0.5">{t.title}</p>
+                <footer className="mt-6 pt-6 border-t-2 border-[#FF5A00]/50">
+                  <p className="text-[#FFF4E5] text-base font-extrabold">{t.name}</p>
+                  <p className="text-[#FF8533] text-sm font-bold mt-1">{t.title}</p>
                 </footer>
               </blockquote>
             </article>
           ))}
         </div>
 
-        <p className="mt-8 text-[var(--muted)] text-xs text-center">
+        <p className="mt-8 text-[#F7E4C8] font-bold text-sm text-center">
           Testimonials are placeholder entries and will be replaced with verified client feedback.
         </p>
       </div>

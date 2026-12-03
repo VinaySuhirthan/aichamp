@@ -67,7 +67,7 @@ export default function Process() {
     <section
       ref={sectionRef}
       id="process"
-      className="py-16 md:py-24 bg-[#faf7f0] relative overflow-hidden border-t border-[#e8dfd3]"
+      className="py-16 md:py-24 bg-[#090909] relative overflow-hidden border-t-2 border-[#FF5A00]/75"
       aria-labelledby="process-heading"
     >
       {/* ── Floating 3D Bubbles on Outer Borders ── */}
@@ -99,25 +99,25 @@ export default function Process() {
 
       <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0ea5e9]/30 bg-white text-[#0284c7] text-[11px] font-sans font-semibold tracking-wider uppercase mb-3 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-sans font-black tracking-wider uppercase mb-3 shadow-[0_0_16px_rgba(255,90,0,0.3)]">
+            <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
             <span>HOW WE WORK</span>
           </div>
 
           <h2
             id="process-heading"
-            className="font-heading text-3xl sm:text-4xl lg:text-5xl text-[#0c192c] font-extrabold tracking-tight leading-tight"
+            className="font-heading text-4xl sm:text-5xl lg:text-6xl text-[#FFF4E5] font-black tracking-tight leading-tight"
           >
-            Engineering With <span className="text-[#0284c7]">Precision</span>
+            Engineering With <span className="text-[#FF5A00]">Precision</span>
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#475569] max-w-xl font-sans leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-[#F7E4C8] max-w-2xl font-sans font-semibold leading-relaxed">
             Every client partnership follows an airtight four-stage operational pipeline engineered for velocity and guaranteed quality.
           </p>
         </div>
 
         {/* Animated Connecting Neural Beam (Desktop) */}
-        <div className="hidden lg:block relative w-full h-0.5 bg-[#e8dfd3] mb-6 overflow-hidden">
-          <div className="animate-flow-line absolute inset-y-0 w-48 bg-gradient-to-r from-transparent via-[#0284c7] to-transparent" />
+        <div className="hidden lg:block relative w-full h-1 bg-[#141414] border border-[#FF5A00]/40 rounded-full mb-6 overflow-hidden">
+          <div className="animate-flow-line absolute inset-y-0 w-48 bg-gradient-to-r from-transparent via-[#FF5A00] to-transparent" />
         </div>
 
         {/* Steps Grid */}
@@ -128,36 +128,36 @@ export default function Process() {
           {process.steps.map((step, i) => (
             <div
               key={step.number}
-              className="process-step group relative p-6 sm:p-7 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e8dfd3] shadow-[0_2px_12px_rgba(12,25,44,0.03)] hover:shadow-[0_16px_36px_rgba(2,132,199,0.12)] hover:border-[#0284c7]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+              className="process-step group relative p-6 sm:p-7 rounded-2xl bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/80 shadow-[0_0_20px_rgba(255,90,0,0.18)] hover:shadow-[0_16px_38px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Step number & Moniker */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#0284c7] font-bold bg-[#f0f9ff] px-2.5 py-1 rounded-md border border-[#bae6fd]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#FFF4E5] font-black bg-[#FF5A00] px-3 py-1 rounded-md border border-[#FFF4E5]/70 shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFF4E5]" />
                     <span>Stage 0{i + 1}</span>
                   </span>
 
-                  <span className="process-step__number font-heading font-black text-3xl sm:text-4xl text-[#e2e8f0] group-hover:text-[#bae6fd] transition-colors select-none tracking-tighter">
+                  <span className="process-step__number font-heading font-black text-4xl sm:text-5xl text-[rgba(255,90,0,0.3)] group-hover:text-[#FF5A00] transition-colors select-none tracking-tighter">
                     {step.number}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-heading text-lg sm:text-xl text-[#0c192c] font-bold tracking-tight mb-2.5 group-hover:text-[#0284c7] transition-colors">
+                <h3 className="font-heading text-xl sm:text-2xl text-[#FFF4E5] font-black tracking-tight mb-2.5 group-hover:text-[#FF5A00] transition-colors">
                   {step.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-[#475569] font-sans text-xs sm:text-[13px] leading-relaxed mb-4">
+                <p className="text-[#F7E4C8] font-sans font-semibold text-sm sm:text-[15px] leading-relaxed mb-4">
                   {step.description}
                 </p>
               </div>
 
               {/* Milestone Tag Footer */}
-              <div className="pt-3 border-t border-[#f1e9de] flex items-center justify-between text-[11px] font-mono text-[#64748b]">
+              <div className="pt-3 border-t-2 border-[#FF5A00]/40 flex items-center justify-between text-xs font-mono font-bold text-[#FFF4E5]">
                 <span className="truncate">{stepMilestones[i]}</span>
-                <span className="text-[#0284c7] font-bold group-hover:translate-x-1 transition-transform">✓</span>
+                <span className="text-[#FF5A00] font-black text-base group-hover:translate-x-1 transition-transform">✓</span>
               </div>
             </div>
           ))}

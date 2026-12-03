@@ -16,21 +16,21 @@ export default function FloatingSendMessage() {
       <a
         href="#contact"
         onClick={scrollToContact}
-        className="rgb-soft-glow group relative flex items-center gap-3 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#0284c7] text-white font-semibold text-sm tracking-wide shadow-[0_12px_36px_rgba(14,165,233,0.45)] hover:shadow-[0_16px_44px_rgba(56,189,248,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/30"
+        className="rgb-soft-glow group relative flex items-center gap-3 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] font-black text-base tracking-wide shadow-[0_12px_36px_rgba(255,90,0,0.5)] hover:shadow-[0_16px_44px_rgba(255,90,0,0.75)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border-2 border-[#FFF4E5]"
         aria-label="Send message - Start a Conversation"
       >
-        {/* Pulsing Antigravity chromatic aura ring */}
-        <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#f472b6] opacity-35 blur-xs animate-pulse pointer-events-none" />
+        {/* Pulsing aura ring */}
+        <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF8533] to-[#FFF4E5] opacity-45 blur-xs animate-pulse pointer-events-none" />
 
         {/* Message / Conversation Icon */}
-        <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white shadow-inner">
+        <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#121212] text-[#FFF4E5] border border-[#FFF4E5]/60 shadow-inner">
           <svg
             width="18"
             height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
             className="filter drop-shadow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
@@ -42,10 +42,10 @@ export default function FloatingSendMessage() {
         </div>
 
         <div className="flex flex-col text-left">
-          <span className="font-heading font-bold text-sm tracking-tight leading-tight text-white">
+          <span className="font-heading font-black text-base tracking-tight leading-tight text-[#FFF4E5]">
             Send Message
           </span>
-          <span className="text-[11px] font-sans font-medium opacity-90 leading-tight text-[#fcf9f2]">
+          <span className="text-xs font-sans font-bold opacity-95 leading-tight text-[#FFF4E5]">
             Start a Conversation →
           </span>
         </div>

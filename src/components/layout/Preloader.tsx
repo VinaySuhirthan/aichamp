@@ -5,13 +5,12 @@ import gsap from "gsap";
 
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(() =>
+    typeof window !== "undefined" && window.location.search.includes("nopreload")
+  );
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.search.includes("nopreload")) {
-      setDone(true);
-      return;
-    }
+    if (done) return;
     const el = ref.current;
     if (!el) return;
 

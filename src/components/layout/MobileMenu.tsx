@@ -55,30 +55,30 @@ export default function MobileMenu({ open, onClose, id }: MobileMenuProps) {
         <ul ref={itemsRef} className="list-none flex flex-col gap-2 mt-8">
           {nav.map((item) => (
             <li key={item.href}>
-              <a
-                href={item.href}
+              <Link
+                href={`/${item.href}`}
                 onClick={onClose}
-                className="block text-[var(--paper)] font-serif text-4xl font-medium tracking-[-0.02em] py-3 no-underline hover:text-[var(--accent)] transition-colors duration-200 focus-visible:outline-[var(--accent)]"
+                className="block text-[#FFF4E5] font-serif text-4xl sm:text-5xl font-black tracking-[-0.02em] py-3 no-underline hover:text-[#FF5A00] transition-colors duration-200 focus-visible:outline-[#FF5A00]"
                 tabIndex={open ? 0 : -1}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
         <div className="mt-12">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={onClose}
             className="btn btn--primary"
             tabIndex={open ? 0 : -1}
           >
             <span>Book a Consultation</span>
-          </a>
+          </Link>
         </div>
       </nav>
-      <div className="mt-auto pt-12 border-t border-[var(--border)]">
-        <p className="text-[var(--muted)] text-sm">Because Quality Matters</p>
+      <div className="mt-auto pt-12 border-t-2 border-[#FF5A00]/60">
+        <p className="text-[#F7E4C8] font-bold text-base">Because Quality Matters</p>
       </div>
     </div>
   );
