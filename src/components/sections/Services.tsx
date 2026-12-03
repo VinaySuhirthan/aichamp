@@ -318,11 +318,11 @@ function ServiceCard({
   return (
     <div
       onClick={() => onOpenSpec(item)}
-      className="group relative flex flex-col justify-between rounded-2xl border-2 border-[#FF5A00]/80 bg-[#141414] p-4 sm:p-5 transition-all duration-300 cursor-pointer shadow-[0_0_22px_rgba(255,90,0,0.18)] hover:shadow-[0_16px_38px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-1 w-full h-[405px] sm:h-[415px] select-none"
+      className="group relative flex flex-col justify-between rounded-2xl border-2 border-[#FF5A00]/80 bg-[#141414] p-3.5 sm:p-4 transition-all duration-300 cursor-pointer shadow-[0_0_22px_rgba(255,90,0,0.18)] hover:shadow-[0_12px_30px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-0.5 w-full h-full min-h-[325px] max-h-[365px] select-none"
     >
       <div>
         {/* Authentic 16:9 Image Frame */}
-        <div className="relative w-full aspect-[16/9] max-h-[155px] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 mb-2.5 shrink-0">
+        <div className="relative w-full aspect-[16/9] max-h-[120px] sm:max-h-[132px] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 mb-2 shrink-0">
           <Image
             src={item.imageSrc}
             alt={item.name}
@@ -333,26 +333,26 @@ function ServiceCard({
         </div>
 
         {/* Minimal Editorial Category & Index Moniker */}
-        <div className="flex items-center justify-between text-xs font-mono tracking-wider text-[#F7E4C8] font-bold uppercase mb-1">
+        <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-[#F7E4C8] font-bold uppercase mb-0.5">
           <span className="truncate max-w-[220px]">{item.categoryLabel}</span>
           <span className="font-black text-[#FF5A00] shrink-0">{item.number}</span>
         </div>
 
         {/* Title */}
-        <h3 className="font-heading text-lg sm:text-xl font-black text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors leading-snug tracking-tight mb-1 line-clamp-1">
+        <h3 className="font-heading text-base sm:text-lg font-black text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors leading-snug tracking-tight mb-1 line-clamp-1">
           {item.name}
         </h3>
 
         {/* Clear, readable editorial description */}
-        <p className="text-[#F7E4C8] text-sm font-semibold leading-snug mb-2 font-sans line-clamp-2">
+        <p className="text-[#F7E4C8] text-xs sm:text-sm font-semibold leading-snug mb-1.5 font-sans line-clamp-2">
           {item.description}
         </p>
 
         {/* Curated Editorial Highlights */}
-        <ul className="space-y-1 border-t-2 border-[#FF5A00]/40 pt-2 mb-2">
+        <ul className="space-y-1 border-t border-[#FF5A00]/40 pt-1.5 mb-1.5">
           {item.deliverables.slice(0, 2).map((deliv, di) => (
-            <li key={di} className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#FFF4E5] font-sans">
-              <span className="w-2 h-2 rounded-full bg-[#FF5A00] shrink-0" />
+            <li key={di} className="flex items-center gap-2 text-xs font-bold text-[#FFF4E5] font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00] shrink-0" />
               <span className="truncate">{deliv}</span>
             </li>
           ))}
@@ -360,12 +360,12 @@ function ServiceCard({
       </div>
 
       {/* Clean Footer Action Bar - Fully Visible and Anchored at Bottom */}
-      <div className="pt-2 border-t-2 border-[#FF5A00]/40 flex items-center justify-between text-xs sm:text-sm font-sans shrink-0">
-        <span className="text-[#F7E4C8] font-mono text-xs font-bold">
+      <div className="pt-1.5 border-t border-[#FF5A00]/40 flex items-center justify-between text-xs font-sans shrink-0">
+        <span className="text-[#F7E4C8] font-mono text-[11px] font-bold">
           Turnaround: <strong className="text-[#FFF4E5] font-black">{item.sla}</strong>
         </span>
 
-        <span className="inline-flex items-center gap-1.5 font-black text-[#FF5A00] group-hover:text-[#FFF4E5] transition-colors">
+        <span className="inline-flex items-center gap-1 font-black text-[#FF5A00] group-hover:text-[#FFF4E5] transition-colors">
           <span>Explore Service</span>
           <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
@@ -470,6 +470,8 @@ export default function Services() {
 
       // Vertical distance linked to scroll: comfortable scroll pacing
       const pinDistance = (totalGroups - 1) * 750;
+      const cardsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      const maxCardSteps = Math.max(1, filteredServices.length - cardsPerView);
 
       // Pin the section stage at top 72px (below navbar)
       // Heading and controls remain completely stationary inside the pinned container above the cards
@@ -479,7 +481,12 @@ export default function Services() {
         pin: true,
         start: "top 72px",
         end: () => `+=${pinDistance}`,
-        scrub: 0.8,
+        scrub: 0.6,
+        snap: {
+          snapTo: 1 / maxCardSteps,
+          duration: { min: 0.15, max: 0.4 },
+          ease: "power2.out",
+        },
         anticipatePin: 0,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
@@ -536,7 +543,10 @@ export default function Services() {
     const trigger = scrollTriggerRef.current;
     if (!trigger || totalGroups <= 1) return;
 
-    const norm = groupIdx / (totalGroups - 1);
+    const cardsPerView = typeof window !== "undefined" ? (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1) : 3;
+    const maxStartIdx = Math.max(1, filteredServices.length - cardsPerView);
+    const targetCardIdx = Math.min(groupIdx * cardsPerView, maxStartIdx);
+    const norm = targetCardIdx / maxStartIdx;
     const targetScroll = trigger.start + norm * (trigger.end - trigger.start);
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
   };
@@ -567,7 +577,7 @@ export default function Services() {
       {/* ── STABLE PINNED STAGE (Holds Stationary Header + Stationary Controls + Moving Cards) ── */}
       <div
         ref={pinnedStageRef}
-        className="relative w-full h-[calc(100dvh-72px)] min-h-[600px] max-h-[860px] pt-3 pb-3 sm:pt-4 sm:pb-4 flex flex-col justify-between overflow-hidden bg-[#090909]"
+        className="relative w-full h-[calc(100dvh-72px)] min-h-[560px] max-h-[820px] pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 flex flex-col justify-between overflow-hidden bg-[#090909]"
       >
         {/* ── Floating 3D Bubbles on Outer Margins (Preserving 3-Card Carousel) ── */}
         <Floating3DShape
@@ -597,26 +607,26 @@ export default function Services() {
         <div className="ambient-spark w-2.5 h-2.5 bottom-[28%] right-[18%] [animation-delay:4s]" />
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
           {/* ── 1. STATIONARY SECTION HEADER (Visible across all 5 sets) ── */}
-          <div className="mb-2 shrink-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-sans font-black tracking-wider uppercase mb-1 shadow-[0_0_14px_rgba(255,90,0,0.3)]">
-              <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
+          <div className="mb-1.5 shrink-0">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-[11px] font-sans font-black tracking-wider uppercase mb-1 shadow-[0_0_14px_rgba(255,90,0,0.3)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00]" />
               <span>OUR CAPABILITIES</span>
             </div>
 
             <h2
               id="services-heading"
-              className="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-[#FFF4E5] tracking-tight leading-tight"
+              className="font-heading text-2xl sm:text-3xl font-black text-[#FFF4E5] tracking-tight leading-tight"
             >
               AI Services, Built Around Your <span className="text-[#FF5A00]">Goals</span>
             </h2>
 
-            <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#F7E4C8] max-w-2xl font-sans leading-normal">
-              20 specialized AI solutions across visual branding, video & film, web, mobile apps, ChatGPT, and content publishing tailored to accelerate your growth.
+            <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#F7E4C8] max-w-3xl font-sans leading-snug line-clamp-1">
+              20 specialized AI solutions across visual branding, video &amp; film, web, mobile apps, ChatGPT, and content publishing tailored to accelerate your growth.
             </p>
           </div>
 
           {/* ── 2. STATIONARY CONTROLS: CATEGORIES & SEARCH (Visible across all sets) ── */}
-          <div className="mb-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-2.5 border-b-2 border-[#FF5A00]/50 shrink-0">
+          <div className="mb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-2 border-b-2 border-[#FF5A00]/50 shrink-0">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               {[
@@ -632,7 +642,7 @@ export default function Services() {
                     setFilter(cat.id as "all" | "tech" | "video" | "publishing" | "visual");
                     if (trackRef.current) gsap.set(trackRef.current, { x: 0 });
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-sans font-extrabold transition-all border-2 flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-xl text-xs font-sans font-extrabold transition-all border-2 flex items-center gap-1.5 cursor-pointer ${
                     filter === cat.id
                       ? "bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border-[#FFF4E5] shadow-[0_2px_16px_rgba(255,90,0,0.45)]"
                       : "bg-[#141414] text-[#FFF4E5] border-[#FF5A00]/60 hover:border-[#FFF4E5] hover:bg-[#FF5A00]/20"
@@ -651,7 +661,7 @@ export default function Services() {
             </div>
 
             {/* Search Input */}
-            <div className="relative w-full lg:w-72">
+            <div className="relative w-full lg:w-64 shrink-0">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#FF8533]">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                   <circle cx="11" cy="11" r="8" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { hero } from "@/content/content";
@@ -63,6 +64,20 @@ export default function Hero() {
     >
       {/* 3D WebGL Background Canvas with Undulating Silk Wave & Orbital Rings */}
       <HeroCanvas />
+
+      {/* Top-Right Front Page Brand Logo */}
+      <div className="absolute top-20 right-4 sm:top-24 sm:right-8 z-20 pointer-events-none select-none">
+        <div className="relative w-16 h-12 sm:w-24 sm:h-16 rounded-2xl bg-[#FFF4E5]/95 border-2 border-[#FF5A00]/80 p-1.5 sm:p-2 shadow-[0_0_24px_rgba(255,90,0,0.35)]">
+          <Image
+            src="/images/ai-champ-top-logo.png"
+            alt="AI Biz Champ Logo"
+            fill
+            className="object-contain p-1"
+            sizes="(max-width: 640px) 64px, 96px"
+            priority
+          />
+        </div>
+      </div>
 
       {/* ── Flowing Liquid Texture Shape 1 (Top Left Ambient Fanta Orange Wave) ── */}
       <div
