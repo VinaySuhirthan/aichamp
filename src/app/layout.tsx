@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import MobileCTABar from "@/components/layout/MobileCTABar";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import AIChatbot from "@/components/chat/AIChatbot";
+import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -109,6 +110,7 @@ export default function RootLayout({
         </SmoothScrollProvider>
         <AIChatbot />
         <MobileCTABar />
+        <GoogleAnalytics />
       </body>
     </html>
   );

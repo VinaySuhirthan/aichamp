@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { hero } from "@/content/content";
 import Floating3DShape from "@/components/ui/Floating3DShape";
+import { trackEvent } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -187,6 +188,7 @@ export default function Hero() {
         <div ref={ctasRef} className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={hero.cta1.href || "#services"}
+            onClick={() => trackEvent("cta_click", { location: "hero", label: "explore_services" })}
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5]/90 font-black text-sm sm:text-base tracking-wider uppercase transition-all duration-300 hover:scale-105 hover:shadow-[0_0_28px_rgba(255,90,0,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF4E5]"
             aria-label="Explore our services"
           >
@@ -195,6 +197,7 @@ export default function Hero() {
           </a>
           <a
             href={hero.cta2.href || "#contact"}
+            onClick={() => trackEvent("cta_click", { location: "hero", label: "book_consultation" })}
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#FF5A00] bg-[#141414]/95 backdrop-blur-md text-[#FFF4E5] font-black text-sm sm:text-base tracking-wider uppercase transition-all duration-300 hover:bg-[#FF5A00] hover:border-[#FFF4E5] hover:scale-105 hover:shadow-[0_4px_24px_rgba(255,90,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00]"
             aria-label="Book a consultation"
           >

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contact, site } from "@/content/content";
 import Floating3DShape from "@/components/ui/Floating3DShape";
 import { supabase } from "@/lib/supabase";
+import { trackEvent } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,6 +93,9 @@ export default function Contact() {
         throw error;
       }
 
+      trackEvent("contact_form_submit", {
+        service: form.service.trim() || "general",
+      });
       setStatus("success");
     } catch (err: unknown) {
       console.error("Supabase submission error:", err);
