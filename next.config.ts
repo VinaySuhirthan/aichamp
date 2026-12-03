@@ -8,16 +8,8 @@ const nextConfig: NextConfig = {
   },
   // Enable strict mode for better React error detection
   reactStrictMode: true,
-  async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.aibizchamp.com" }],
-        destination: "https://aibizchamp.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
+  // Note: Configure www <-> apex canonical redirect in Vercel Dashboard -> Settings -> Domains
+  // so it never conflicts with Next.js redirects() and cause ERR_TOO_MANY_REDIRECTS.
   async headers() {
     return [
       {
