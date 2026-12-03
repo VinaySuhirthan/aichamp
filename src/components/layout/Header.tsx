@@ -56,13 +56,13 @@ export default function Header() {
               className="flex items-center gap-3 no-underline group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00] rounded-full p-1"
               aria-label={`${site.name} — Home`}
             >
-              <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#FF5A00] bg-[#141414] p-0.5 shadow-[0_0_14px_rgba(255,90,0,0.45)] group-hover:scale-105 group-hover:border-[#FFF4E5] transition-all duration-300 flex-shrink-0">
+              <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#FF5A00] bg-[#FFF4E5] p-1 shadow-[0_0_14px_rgba(255,90,0,0.45)] group-hover:scale-105 group-hover:border-[#FFF4E5] transition-all duration-300 flex-shrink-0">
                 <Image
-                  src="/logo.png"
+                  src="/images/ai-champ-top-logo.png"
                   alt="AI Biz Champ Brand Mark"
                   width={36}
                   height={36}
-                  className="object-contain w-full h-full rounded-full"
+                  className="object-contain w-full h-full"
                   priority
                 />
               </div>
