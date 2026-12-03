@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       type: "website",
       images: [
         {
-          url: absoluteUrl(service.imageSrc),
+          url: absoluteUrl(`/services/${service.slug}/opengraph-image`),
           width: 1200,
           height: 630,
           alt: service.imageAlt,
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       card: "summary_large_image",
       title: `${service.seoTitle} | ${seoConfig.brandName}`,
       description: service.seoDescription,
-      images: [absoluteUrl(service.imageSrc)],
+      images: [absoluteUrl(`/services/${service.slug}/opengraph-image`)],
     },
   };
 }

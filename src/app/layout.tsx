@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: seoConfig.brandName,
     images: [
       {
-        url: absoluteUrl(seoConfig.logoPath),
+        url: absoluteUrl(seoConfig.ogImagePath),
         width: 1200,
         height: 630,
         alt: `${seoConfig.brandName} (${seoConfig.alternateNames[0]}) — ${seoConfig.tagline}`,
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seoConfig.defaultTitle,
     description: seoConfig.defaultDescription,
-    images: [absoluteUrl(seoConfig.logoPath)],
+    images: [absoluteUrl(seoConfig.ogImagePath)],
   },
   robots: {
     index: true,
@@ -80,13 +80,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", type: "image/png" },
-    ],
-    apple: "/apple-icon.png",
   },
   manifest: "/manifest.webmanifest",
   verification: {
