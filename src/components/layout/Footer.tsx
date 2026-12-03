@@ -59,6 +59,30 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/about"
+                    className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
+                  >
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services"
+                    className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
+                  >
+                    All 20 Services
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/blog"
+                    className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
+                  >
+                    Blog &amp; Guides
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
