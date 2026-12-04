@@ -26,13 +26,13 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#FF5A00] bg-[#141414] p-0.5 shadow-[0_0_16px_rgba(255,90,0,0.4)] flex-shrink-0">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#FF5A00] bg-[#FFF4E5] shadow-[0_0_16px_rgba(255,90,0,0.4)] flex-shrink-0">
                 <Image
-                  src="/logo.png"
+                  src="/images/ai-champ-top-logo.png"
                   alt="AI Biz Champ Brand Mark"
                   width={44}
                   height={44}
-                  className="object-contain w-full h-full rounded-full"
+                  className="object-cover w-full h-full rounded-full"
                 />
               </div>
               <p className="font-serif text-2xl sm:text-3xl text-[#FFF4E5] tracking-[-0.02em] font-black">
