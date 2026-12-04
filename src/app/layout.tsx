@@ -9,6 +9,7 @@ import MobileCTABar from "@/components/layout/MobileCTABar";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import AIChatbot from "@/components/chat/AIChatbot";
 import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
+import PromoDiscountModal from "@/components/ui/PromoDiscountModal";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -110,6 +111,7 @@ export default function RootLayout({
         </SmoothScrollProvider>
         <AIChatbot />
         <MobileCTABar />
+        <PromoDiscountModal />
         <GoogleAnalytics />
       </body>
     </html>
