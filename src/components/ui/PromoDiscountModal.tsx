@@ -80,35 +80,52 @@ function PromoCardContent({
   interactive: boolean;
 }) {
   return (
-    <div className="relative rounded-3xl border-2 border-[#FF5A00] bg-gradient-to-br from-[#141414] via-[#121212] to-[#090909] p-6 sm:p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.9),0_0_45px_rgba(255,90,0,0.35)]">
-      {/* Top Glow Pill */}
-      <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full border-2 border-[#FF5A00] bg-[#090909] text-[#FF8533] text-xs font-mono font-black uppercase tracking-widest mb-4 shadow-[0_0_16px_rgba(255,90,0,0.3)]">
-        <span className="w-2 h-2 rounded-full bg-[#FF5A00] animate-pulse" />
-        <span>Limited Launch Offer</span>
+    <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.07] backdrop-blur-2xl p-7 sm:p-10 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_32px_90px_rgba(0,0,0,0.8)]">
+      {/* Subtle glass specular & brand-orange ambient sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#FF5A00]/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#FFF4E5]/10 blur-3xl"
+      />
+
+      <div className="relative z-10">
+        {/* Top Glass Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/[0.08] backdrop-blur-md text-[#FFF4E5] text-[11px] font-mono font-bold uppercase tracking-[0.18em] mb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+          <span className="w-2 h-2 rounded-full bg-[#FF5A00] shadow-[0_0_10px_#FF5A00]" />
+          <span>Priority Launch Offer</span>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-heading text-2xl sm:text-4xl font-black text-[#FFF4E5] tracking-tight leading-[1.15] mb-3">
+          Exclusive Launch Discount for Our{" "}
+          <span className="bg-gradient-to-r from-[#FF5A00] via-[#FF8533] to-[#FFF4E5] bg-clip-text text-transparent">
+            First 3 Clients
+          </span>
+        </h2>
+
+        {/* Divider */}
+        <div className="w-14 h-0.5 mx-auto my-4 bg-gradient-to-r from-transparent via-[#FF5A00]/80 to-transparent" />
+
+        {/* Message */}
+        <p className="text-sm sm:text-base text-[#F7E4C8]/95 font-medium leading-relaxed max-w-md mx-auto mb-7">
+          Reserve any <strong className="text-[#FFF4E5] font-bold">AI Biz Champ</strong> service
+          today and receive a special introductory rate reserved strictly for our first three
+          customers.
+        </p>
+
+        {/* Single Dismiss Button */}
+        <button
+          type="button"
+          onClick={interactive ? onDismiss : undefined}
+          tabIndex={interactive ? 0 : -1}
+          className="px-10 py-3 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border border-white/35 font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(255,90,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] hover:scale-[1.03] hover:shadow-[0_14px_36px_rgba(255,90,0,0.6)] active:scale-95 transition-all cursor-pointer"
+        >
+          okay
+        </button>
       </div>
-
-      {/* Headline */}
-      <h2 className="font-heading text-2xl sm:text-4xl font-black text-[#FFF4E5] tracking-tight leading-tight mb-3">
-        Special Discount for the{" "}
-        <span className="text-[#FF5A00]">First 3 Customers!</span>
-      </h2>
-
-      {/* Message */}
-      <p className="text-sm sm:text-base text-[#F7E4C8] font-semibold leading-relaxed max-w-md mx-auto mb-6">
-        Be among the first 3 clients to book any{" "}
-        <strong className="text-[#FFF4E5]">AI Biz Champ</strong> service and unlock an
-        exclusive special launch discount on your project.
-      </p>
-
-      {/* Single Dismiss Button */}
-      <button
-        type="button"
-        onClick={interactive ? onDismiss : undefined}
-        tabIndex={interactive ? 0 : -1}
-        className="px-9 py-3 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] text-[#FFF4E5] border-2 border-[#FFF4E5]/90 font-black text-sm sm:text-base tracking-wide shadow-[0_8px_28px_rgba(255,90,0,0.55)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-      >
-        okieee
-      </button>
     </div>
   );
 }
