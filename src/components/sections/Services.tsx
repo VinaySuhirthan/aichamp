@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Floating3DShape from "@/components/ui/Floating3DShape";
 import { allServices, type ServiceItem } from "@/data/services";
+import { openRazorpayCheckout } from "@/components/payments/PayServiceButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -615,27 +616,31 @@ export default function Services() {
             <div className="flex flex-col sm:flex-row items-center gap-3">
               <button
                 type="button"
-                onClick={() => handleAskAIAboutService(selectedService)}
+                onClick={() => {
+                  const svc = selectedService;
+                  setSelectedService(null);
+                  openRazorpayCheckout({ serviceSlug: svc.slug, serviceName: svc.name });
+                }}
                 className="w-full sm:flex-1 py-3.5 px-5 rounded-full bg-gradient-to-r from-[#FF5A00] via-[#FF7A2E] to-[#FF5A00] hover:opacity-95 text-[#FFF4E5] border-2 border-[#FFF4E5] font-sans font-black text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:shadow-lg hover:scale-[1.01]"
               >
-                <span>🎙️ Inquire via AI Assistant</span>
+                <span>Pay ₹2 &amp; Book Now</span>
                 <span>→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleAskAIAboutService(selectedService)}
+                className="w-full sm:w-auto py-3.5 px-5 rounded-full bg-[#141414] hover:bg-[#FF5A00] text-[#FFF4E5] font-sans font-black text-sm tracking-wider uppercase border-2 border-[#FF5A00]/80 text-center transition-colors shadow-xs cursor-pointer"
+              >
+                🎙️ Ask AI
               </button>
 
               <Link
                 href={`/services/${selectedService.slug}`}
                 onClick={() => setSelectedService(null)}
-                className="w-full sm:w-auto py-3.5 px-6 rounded-full bg-[#141414] hover:bg-[#FF5A00] text-[#FFF4E5] font-sans font-black text-sm tracking-wider uppercase border-2 border-[#FF5A00]/80 text-center transition-colors shadow-xs"
-              >
-                Full Details
-              </Link>
-
-              <Link
-                href="#contact"
-                onClick={() => setSelectedService(null)}
                 className="w-full sm:w-auto py-3.5 px-6 rounded-full bg-[#090909] hover:bg-[#FF5A00] text-[#FFF4E5] font-sans font-black text-sm tracking-wider uppercase border-2 border-[#FF5A00] text-center transition-colors shadow-xs"
               >
-                Book Strategy Call
+                Full Details
               </Link>
             </div>
           </div>

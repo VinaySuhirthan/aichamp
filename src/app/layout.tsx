@@ -10,6 +10,7 @@ import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import AIChatbot from "@/components/chat/AIChatbot";
 import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
 import PromoDiscountModal from "@/components/ui/PromoDiscountModal";
+import RazorpayCheckoutManager from "@/components/payments/RazorpayCheckoutManager";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -112,6 +113,7 @@ export default function RootLayout({
         <AIChatbot />
         <MobileCTABar />
         <PromoDiscountModal />
+        <RazorpayCheckoutManager />
         <GoogleAnalytics />
       </body>
     </html>

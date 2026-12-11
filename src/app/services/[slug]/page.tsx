@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { allServices, getRelatedServices, getServiceBySlug } from "@/data/services";
 import { absoluteUrl, seoConfig } from "@/lib/seo";
 import { site } from "@/content/content";
+import PayServiceButton from "@/components/payments/PayServiceButton";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -179,9 +180,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
 
               <div className="flex flex-wrap gap-3">
+                <PayServiceButton
+                  serviceSlug={service.slug}
+                  serviceName={service.name}
+                  label="Pay ₹2 & Book Now"
+                />
                 <Link
                   href="/#contact"
-                  className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border-2 border-[#FFF4E5]/85 font-black text-xs sm:text-sm uppercase tracking-wider hover:opacity-95 transition-opacity no-underline"
+                  className="px-6 py-3 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
                 >
                   Request a Quote
                 </Link>
@@ -191,7 +197,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
+                  className="px-6 py-3 rounded-full border-2 border-[#FF5A00]/70 bg-[#090909] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
                 >
                   Chat on WhatsApp
                 </a>
@@ -353,17 +359,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
+              <PayServiceButton
+                serviceSlug={service.slug}
+                serviceName={service.name}
+                label="Pay ₹2 & Get Started"
+              />
               <Link
                 href="/services"
                 className="px-5 py-3 rounded-full border-2 border-[#FF5A00] bg-[#090909] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
               >
                 All 20 Services
-              </Link>
-              <Link
-                href="/#contact"
-                className="px-5 py-3 rounded-full bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border-2 border-[#FFF4E5]/85 font-black text-xs sm:text-sm uppercase tracking-wider hover:opacity-95 transition-opacity no-underline"
-              >
-                Book Consultation
               </Link>
             </div>
           </section>

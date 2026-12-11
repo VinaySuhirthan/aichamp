@@ -4,6 +4,7 @@ import Image from "next/image";
 import JsonLd from "@/components/seo/JsonLd";
 import { allServices, serviceCategories } from "@/data/services";
 import { absoluteUrl, seoConfig } from "@/lib/seo";
+import PayServiceButton from "@/components/payments/PayServiceButton";
 
 const pageTitle = "AI Services Directory (20 Services)";
 const pageDescription =
@@ -151,8 +152,13 @@ export default function ServicesHubPage() {
                           </p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#FF5A00]/35 flex items-center justify-between text-xs font-bold">
-                          <span className="text-[#F7E4C8] font-mono">{svc.sla}</span>
+                        <div className="pt-3 border-t border-[#FF5A00]/35 flex items-center justify-between gap-2 text-xs font-bold">
+                          <PayServiceButton
+                            serviceSlug={svc.slug}
+                            serviceName={svc.name}
+                            label="Pay ₹2"
+                            className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border border-[#FFF4E5]/80 font-black text-[11px] uppercase tracking-wider hover:opacity-95 transition-opacity cursor-pointer"
+                          />
                           <Link
                             href={`/services/${svc.slug}`}
                             className="text-[#FF5A00] hover:text-[#FFF4E5] font-black no-underline"
