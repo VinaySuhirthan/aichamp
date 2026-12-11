@@ -181,7 +181,7 @@ export default function Hero() {
           className="text-sm sm:text-base md:text-lg text-[#F7E4C8] font-bold max-w-xl mt-4 mb-6 leading-relaxed"
         >
           Pioneers in high-impact AI agents, video, and automated growth systems — led by{" "}
-          <span className="text-[#FFF4E5] font-black underline decoration-[#FF5A00] decoration-2 underline-offset-4">Dr. G. Nalinipriya</span>, Professor & AI Specialist.
+          <span className="text-[#FFF4E5] font-black underline decoration-[#FF5A00] decoration-2 underline-offset-4">Dr. G. Nalinipriya</span>, Founder and AI Consultant.
         </p>
 
         {/* Action CTAs: Dual-Tone Actions */}

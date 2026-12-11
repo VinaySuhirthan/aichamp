@@ -40,7 +40,7 @@ export default function Footer() {
               </p>
             </div>
             <p className="text-[#F7E4C8] text-base font-semibold leading-relaxed max-w-xs">
-              Because Quality Matters. Expert AI-powered services led by Dr. G. Nalinipriya, Professor and AI Specialist.
+              Because Quality Matters. Expert AI-powered services led by Dr. G. Nalinipriya, Founder and AI Consultant.
             </p>
           </div>
 

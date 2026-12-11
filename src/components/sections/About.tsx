@@ -200,7 +200,7 @@ export default function About() {
                 <div className="absolute bottom-3 left-3 right-3 bg-[#141414]/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border-2 border-[#FF5A00] flex items-center justify-between shadow-lg">
                   <div>
                     <p className="text-sm font-black text-[#FFF4E5] leading-tight">Dr. G. Nalinipriya</p>
-                    <p className="text-[11px] text-[#FF8533] tracking-wider uppercase font-mono font-extrabold">Founder & AI Specialist</p>
+                    <p className="text-[11px] text-[#FF8533] tracking-wider uppercase font-mono font-extrabold">Founder and AI Consultant</p>
                   </div>
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] animate-pulse" title="Active Practice" />
                 </div>

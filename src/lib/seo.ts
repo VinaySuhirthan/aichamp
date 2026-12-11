@@ -58,7 +58,7 @@ export const seoConfig = {
   areaServed: ["India", "Worldwide"],
   founder: {
     name: "Dr. G. Nalinipriya",
-    jobTitle: "Professor in Information Technology & AI Specialist",
+    jobTitle: "Founder and AI Consultant",
     description:
       "Professor in Information Technology, PhD Supervisor, and AI & Machine Learning Specialist with 30+ years of experience across academia, research, and industry.",
   },

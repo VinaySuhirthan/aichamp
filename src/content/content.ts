@@ -7,7 +7,7 @@ export const site = {
   name: "AI Biz Champ",
   tagline: "Because Quality Matters",
   description:
-    "AI Biz Champ delivers expert AI-powered design, video, web, and publishing services led by Dr. G. Nalinipriya, Professor and AI Specialist.",
+    "AI Biz Champ delivers expert AI-powered design, video, web, and publishing services led by Dr. G. Nalinipriya, Founder and AI Consultant.",
   email: "aibusinesschampions@gmail.com",
   whatsapp: "919994965489",
   whatsappFormatted: "+91 99949 65489",
@@ -42,10 +42,10 @@ export const hero = {
 export const about = {
   label: "About",
   name: "Dr. G. Nalinipriya",
-  title: "Professor in IT • AI & Machine Learning Specialist • PhD Supervisor",
+  title: "Founder and AI Consultant",
   portrait: {
     src: "/images/main.webp",
-    alt: "Portrait of Dr. G. Nalinipriya — Professor and AI Specialist",
+    alt: "Portrait of Dr. G. Nalinipriya — Founder and AI Consultant",
   },
   bio: [
     "Dr. G. Nalinipriya is an internationally recognized thought leader and professor in Information Technology, renowned for breakthrough expertise in Artificial Intelligence and Machine Learning. With more than three decades of experience across academia, research, and industry, she is celebrated for her ability to harness over 200 advanced AI tools to transform and monetize the skills of individuals worldwide.",

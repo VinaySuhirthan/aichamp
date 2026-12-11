@@ -14,18 +14,26 @@ gsap.registerPlugin(ScrollTrigger);
 function ServiceCard({
   item,
   onOpenSpec,
+  compact,
 }: {
   item: ServiceItem;
   onOpenSpec: (item: ServiceItem) => void;
+  compact: boolean;
 }) {
   return (
     <div
       onClick={() => onOpenSpec(item)}
-      className="group relative flex flex-col justify-between rounded-2xl border-2 border-[#FF5A00]/80 bg-[#141414] p-3.5 sm:p-4 transition-all duration-300 cursor-pointer shadow-[0_0_22px_rgba(255,90,0,0.18)] hover:shadow-[0_12px_30px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-0.5 w-full h-full min-h-[325px] max-h-[365px] select-none"
+      className={`service-card-float-border group relative flex flex-col justify-between rounded-2xl border-2 border-[#FF5A00]/80 bg-[#141414] transition-all duration-300 cursor-pointer shadow-[0_0_22px_rgba(255,90,0,0.18)] hover:shadow-[0_12px_30px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-0.5 w-full h-full select-none ${
+        compact ? "min-h-0 max-h-full p-2" : "min-h-[325px] max-h-[365px] p-3.5 sm:p-4"
+      }`}
     >
       <div>
         {/* Authentic 16:9 Image Frame */}
-        <div className="relative w-full aspect-[16/9] max-h-[120px] sm:max-h-[132px] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 mb-2 shrink-0">
+        <div
+          className={`relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 shrink-0 ${
+            compact ? "max-h-[70px] mb-1" : "max-h-[120px] sm:max-h-[132px] mb-2"
+          }`}
+        >
           <Image
             src={item.imageSrc}
             alt={item.imageAlt}
@@ -42,19 +50,27 @@ function ServiceCard({
         </div>
 
         {/* Title */}
-        <h3 className="font-heading text-base sm:text-lg font-black text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors leading-snug tracking-tight mb-1 line-clamp-1">
+        <h3
+          className={`font-heading font-black text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors leading-snug tracking-tight line-clamp-1 ${
+            compact ? "text-sm sm:text-base mb-0.5" : "text-base sm:text-lg mb-1"
+          }`}
+        >
           {item.name}
         </h3>
 
         {/* Clear, readable editorial description */}
-        <p className="text-[#F7E4C8] text-xs sm:text-sm font-semibold leading-snug mb-1.5 font-sans line-clamp-2">
+        <p
+          className={`text-[#F7E4C8] font-semibold leading-snug font-sans line-clamp-2 ${
+            compact ? "text-[11px] sm:text-xs mb-1" : "text-xs sm:text-sm mb-1.5"
+          }`}
+        >
           {item.description}
         </p>
 
         {/* Curated Editorial Highlights */}
-        <ul className="space-y-1 border-t border-[#FF5A00]/40 pt-1.5 mb-1.5">
+        <ul className={`border-t border-[#FF5A00]/40 ${compact ? "space-y-0.5 pt-1 mb-1" : "space-y-1 pt-1.5 mb-1.5"}`}>
           {item.deliverables.slice(0, 2).map((deliv, di) => (
-            <li key={di} className="flex items-center gap-2 text-xs font-bold text-[#FFF4E5] font-sans">
+            <li key={di} className={`flex items-center gap-2 font-bold text-[#FFF4E5] font-sans ${compact ? "text-[11px]" : "text-xs"}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00] shrink-0" />
               <span className="truncate">{deliv}</span>
             </li>
@@ -63,8 +79,8 @@ function ServiceCard({
       </div>
 
       {/* Clean Footer Action Bar - Fully Visible and Anchored at Bottom */}
-      <div className="pt-1.5 border-t border-[#FF5A00]/40 flex items-center justify-between text-xs font-sans shrink-0">
-        <span className="text-[#F7E4C8] font-mono text-[11px] font-bold">
+      <div className={`border-t border-[#FF5A00]/40 flex items-center justify-between font-sans shrink-0 ${compact ? "pt-1 text-[11px]" : "pt-1.5 text-xs"}`}>
+        <span className={`text-[#F7E4C8] font-mono font-bold ${compact ? "text-[10px]" : "text-[11px]"}`}>
           Turnaround: <strong className="text-[#FFF4E5] font-black">{item.sla}</strong>
         </span>
 
@@ -92,6 +108,8 @@ export default function Services() {
   const [currentGroup, setCurrentGroup] = useState<number>(1);
   const currentGroupRef = useRef<number>(1);
   const [cardWidth, setCardWidth] = useState<number>(380);
+  const [cardsPerView, setCardsPerView] = useState<number>(3);
+  const [viewportHeight, setViewportHeight] = useState<number>(0);
 
   // Filter capabilities
   const filteredServices = useMemo(() => {
@@ -112,8 +130,15 @@ export default function Services() {
     });
   }, [filter, searchQuery]);
 
-  // Total groups of 3 cards
-  const totalGroups = Math.max(1, Math.ceil(filteredServices.length / 3));
+  const totalGroups = Math.max(1, Math.ceil(filteredServices.length / cardsPerView));
+  const compactCards = viewportHeight < 365;
+  const serviceGroups = useMemo(
+    () =>
+      Array.from({ length: totalGroups }, (_, groupIndex) =>
+        filteredServices.slice(groupIndex * cardsPerView, (groupIndex + 1) * cardsPerView),
+      ),
+    [cardsPerView, filteredServices, totalGroups],
+  );
   // currentGroup is state-managed on set transitions only to eliminate 60fps React re-renders
 
   // ── Compute Exact Viewport-Based Card Width ──
@@ -122,23 +147,18 @@ export default function Services() {
     const vw = viewportRef.current.clientWidth;
     if (vw <= 0) return;
 
-    // Desktop: exactly 3 cards side by side, 2 gaps of 24px (48px total)
-    // Tablet: exactly 2 cards side by side, 1 gap of 24px
-    // Mobile: 1 card
-    let w: number;
-    if (window.innerWidth >= 1024) {
-      w = (vw - 48) / 3;
-    } else if (window.innerWidth >= 768) {
-      w = (vw - 24) / 2;
-    } else {
-      w = vw - 24;
-    }
+    const visibleCards = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+    const height = viewportRef.current.clientHeight;
+    setCardsPerView((current) => (current === visibleCards ? current : visibleCards));
+    setViewportHeight((current) => (current === height ? current : height));
+
+    const w = (vw - 24 * (visibleCards - 1)) / visibleCards;
 
     const finalW = Math.max(280, Math.floor(w));
     setCardWidth(finalW);
   }, []);
 
-  // ── PINNED SECTION ANIMATION (Heading & Controls Stationary Above Cards) ──
+  // ── PINNED VERTICAL SERVICE GROUPS ──
   useEffect(() => {
     updateCardDimensions();
 
@@ -158,13 +178,16 @@ export default function Services() {
     const setupCarousel = () => {
       updateCardDimensions();
 
-      const visibleWidth = viewport.clientWidth;
-      const totalWidth = track.scrollWidth;
-      const scrollDist = totalWidth - visibleWidth;
+      const visibleHeight = viewport.clientHeight;
+      track.querySelectorAll<HTMLElement>("[data-service-group]").forEach((group) => {
+        group.style.height = `${visibleHeight}px`;
+      });
+      const totalHeight = track.scrollHeight;
+      const scrollDist = totalHeight - visibleHeight;
 
-      // If all items fit within visible viewport (e.g. 3 or fewer), no horizontal scroll is needed
+      // Avoid pinning when the filtered services fit in one group.
       if (scrollDist <= 10) {
-        gsap.set(track, { x: 0 });
+        gsap.set(track, { y: 0 });
         if (progressBarRef.current) progressBarRef.current.style.width = "100%";
         setCurrentGroup(1);
         currentGroupRef.current = 1;
@@ -172,36 +195,34 @@ export default function Services() {
       }
 
       // Vertical distance linked to scroll: comfortable scroll pacing
-      const pinDistance = (totalGroups - 1) * 750;
-      const cardsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
-      const maxCardSteps = Math.max(1, filteredServices.length - cardsPerView);
+      const pinDistance = (totalGroups - 1) * 500;
 
       // Pin the section stage at top 72px (below navbar)
       // Heading and controls remain completely stationary inside the pinned container above the cards
       const trigger = ScrollTrigger.create({
-        id: "services-horizontal-carousel",
+        id: "services-vertical-groups",
         trigger: pinnedStage,
         pin: true,
         start: "top 72px",
         end: () => `+=${pinDistance}`,
         scrub: 0.6,
         snap: {
-          snapTo: 1 / maxCardSteps,
+          snapTo: 1 / (totalGroups - 1),
           duration: { min: 0.15, max: 0.4 },
           ease: "power2.out",
         },
         anticipatePin: 0,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const x = -self.progress * scrollDist;
-          gsap.set(track, { x });
+          const y = -self.progress * scrollDist;
+          gsap.set(track, { y });
 
           if (progressBarRef.current) {
             const pct = Math.max(15, Math.round(self.progress * 100));
             progressBarRef.current.style.width = `${pct}%`;
           }
 
-          const newGroup = Math.min(totalGroups, Math.floor(self.progress * (totalGroups - 1) + 0.1) + 1);
+          const newGroup = Math.min(totalGroups, Math.round(self.progress * (totalGroups - 1)) + 1);
           if (newGroup !== currentGroupRef.current) {
             currentGroupRef.current = newGroup;
             setCurrentGroup(newGroup);
@@ -236,21 +257,18 @@ export default function Services() {
         scrollTriggerRef.current = null;
       }
       if (track) {
-        gsap.set(track, { x: 0 });
+        gsap.set(track, { y: 0 });
       }
     };
-  }, [filteredServices.length, totalGroups, filter, searchQuery, updateCardDimensions]);
+  }, [filteredServices.length, totalGroups, filter, searchQuery, updateCardDimensions, viewportHeight]);
 
   // Jump to specific set/group
   const goToGroup = (groupIdx: number) => {
     const trigger = scrollTriggerRef.current;
     if (!trigger || totalGroups <= 1) return;
 
-    const cardsPerView = typeof window !== "undefined" ? (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1) : 3;
-    const maxStartIdx = Math.max(1, filteredServices.length - cardsPerView);
-    const targetCardIdx = Math.min(groupIdx * cardsPerView, maxStartIdx);
-    const norm = targetCardIdx / maxStartIdx;
-    const targetScroll = trigger.start + norm * (trigger.end - trigger.start);
+    const targetScroll =
+      trigger.start + (groupIdx / (totalGroups - 1)) * (trigger.end - trigger.start);
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
   };
 
@@ -277,12 +295,12 @@ export default function Services() {
       className="bg-[#090909] relative border-t-2 border-[#FF5A00]/75"
       aria-labelledby="services-heading"
     >
-      {/* ── STABLE PINNED STAGE (Holds Stationary Header + Stationary Controls + Moving Cards) ── */}
+      {/* ── STABLE PINNED STAGE (Holds Stationary Header + Controls + Vertically Moving Groups) ── */}
       <div
         ref={pinnedStageRef}
-        className="relative w-full h-[calc(100dvh-72px)] min-h-[560px] max-h-[820px] pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 flex flex-col justify-between overflow-hidden bg-[#090909]"
+        className="relative w-full h-[calc(100dvh-72px)] min-h-[560px] max-h-[820px] pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 flex flex-col justify-between overflow-hidden bg-[#090909] motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:max-h-none motion-reduce:overflow-visible"
       >
-        {/* ── Floating 3D Bubbles on Outer Margins (Preserving 3-Card Carousel) ── */}
+        {/* ── Floating 3D Bubbles on Outer Margins ── */}
         <Floating3DShape
           variant="sphere"
           theme="cyan"
@@ -308,8 +326,8 @@ export default function Services() {
         {/* Floating subtle particle sparks */}
         <div className="ambient-spark w-2 h-2 top-[24%] left-[15%] [animation-delay:1.5s]" />
         <div className="ambient-spark w-2.5 h-2.5 bottom-[28%] right-[18%] [animation-delay:4s]" />
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
-          {/* ── 1. STATIONARY SECTION HEADER (Visible across all 5 sets) ── */}
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 min-h-0 flex flex-col justify-between motion-reduce:flex-none">
+          {/* ── 1. STATIONARY SECTION HEADER ── */}
           <div className="mb-1.5 shrink-0">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-[11px] font-sans font-black tracking-wider uppercase mb-1 shadow-[0_0_14px_rgba(255,90,0,0.3)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00]" />
@@ -328,7 +346,7 @@ export default function Services() {
             </p>
           </div>
 
-          {/* ── 2. STATIONARY CONTROLS: CATEGORIES & SEARCH (Visible across all sets) ── */}
+          {/* ── 2. STATIONARY CONTROLS: CATEGORIES & SEARCH ── */}
           <div className="mb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-2 border-b-2 border-[#FF5A00]/50 shrink-0">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
@@ -343,7 +361,7 @@ export default function Services() {
                   key={cat.id}
                   onClick={() => {
                     setFilter(cat.id as "all" | "tech" | "video" | "publishing" | "visual");
-                    if (trackRef.current) gsap.set(trackRef.current, { x: 0 });
+                    if (trackRef.current) gsap.set(trackRef.current, { y: 0 });
                   }}
                   className={`px-2.5 py-1 rounded-xl text-xs font-sans font-extrabold transition-all border-2 flex items-center gap-1.5 cursor-pointer ${
                     filter === cat.id
@@ -376,7 +394,7 @@ export default function Services() {
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  if (trackRef.current) gsap.set(trackRef.current, { x: 0 });
+                  if (trackRef.current) gsap.set(trackRef.current, { y: 0 });
                 }}
                 placeholder="Search capabilities or deliverables..."
                 className="w-full pl-9 pr-8 py-2 bg-[#141414] border-2 border-[#FF5A00]/70 rounded-xl text-sm font-semibold text-[#FFF4E5] placeholder-[#E6CFAF] focus:outline-none focus:border-[#FFF4E5] focus:ring-2 focus:ring-[#FF5A00]/50 font-sans shadow-xs transition-all"
@@ -392,10 +410,10 @@ export default function Services() {
             </div>
           </div>
 
-          {/* ── 3. SCROLL-DRIVEN HORIZONTAL CAROUSEL VIEWPORT (ONLY THIS MOVES) ── */}
+          {/* ── 3. SCROLL-DRIVEN VERTICAL SERVICE GROUPS (ONLY THIS MOVES) ── */}
           <div
             ref={viewportRef}
-            className="relative w-full overflow-hidden flex-1 flex items-center py-1"
+            className="relative w-full min-h-0 overflow-hidden flex-1 flex items-start py-1 motion-reduce:overflow-visible motion-reduce:flex-none"
           >
             {filteredServices.length === 0 ? (
               <div className="w-full py-12 text-center bg-[#141414] rounded-2xl border-2 border-[#FF5A00] p-8 shadow-xs">
@@ -418,31 +436,39 @@ export default function Services() {
             ) : (
               <div
                 ref={trackRef}
-                className="flex flex-nowrap items-stretch gap-6 will-change-transform select-none py-1"
-                style={{ width: "max-content" }}
+                className="flex flex-col w-full will-change-transform select-none"
               >
-                {filteredServices.map((item) => (
+                {serviceGroups.map((group, groupIndex) => (
                   <div
-                    key={item.id}
-                    style={{
-                      width: `${cardWidth}px`,
-                      flex: `0 0 ${cardWidth}px`,
-                      minWidth: `${cardWidth}px`,
-                      maxWidth: `${cardWidth}px`,
-                    }}
-                    className="shrink-0 flex flex-col"
+                    key={groupIndex}
+                    data-service-group
+                    className="flex w-full shrink-0 items-center gap-6 py-1"
                   >
-                    <ServiceCard
-                      item={item}
-                      onOpenSpec={(svc) => setSelectedService(svc)}
-                    />
+                    {group.map((item) => (
+                      <div
+                        key={item.id}
+                        style={{
+                          width: `${cardWidth}px`,
+                          flex: `0 0 ${cardWidth}px`,
+                          minWidth: `${cardWidth}px`,
+                          maxWidth: `${cardWidth}px`,
+                        }}
+                        className="flex h-full flex-col"
+                      >
+                        <ServiceCard
+                          item={item}
+                          onOpenSpec={(svc) => setSelectedService(svc)}
+                          compact={compactCards}
+                        />
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          {/* ── 4. STATIONARY BOTTOM PROGRESS & NAVIGATION BAR (Visible across all 5 sets) ── */}
+          {/* ── 4. STATIONARY BOTTOM PROGRESS & NAVIGATION BAR ── */}
           <div className="mt-2.5 pt-2.5 border-t-2 border-[#FF5A00]/50 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-sm font-sans text-[#F7E4C8] shrink-0">
             {/* Scroll Indicator with Dynamic Progress Line */}
             <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -462,7 +488,7 @@ export default function Services() {
               </div>
 
               <span className="text-xs font-bold text-[#F7E4C8] hidden md:inline">
-                Scroll to slide capabilities
+                Scroll to browse service sets
               </span>
             </div>
 

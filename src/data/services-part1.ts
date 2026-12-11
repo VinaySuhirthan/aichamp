@@ -208,9 +208,9 @@ export const servicesPart1: ServiceItem[] = [
     ],
     stat: { label: "Engagement Boost", value: "3x Organic Reach" },
     sla: "10-20 Reels / Sprint",
-    imageSrc: "/images/services/short-video-reels.jpeg",
+    imageSrc: "/images/services/social-media-reels.jpeg",
     imageAlt: "Social media Reels creation service with 9:16 vertical mobile play icon",
-    sharedImageGroup: "short-video-reels",
+    sharedImageGroup: "social-media-reels",
     seoTitle: "Social Media Reels Creation Agency",
     seoDescription:
       "Scroll-stopping 9:16 Instagram Reels and Shorts by AI Biz Champ. Custom hook scripting, dynamic kinetic subtitles, and trend-aware pacing in bulk sprints.",
