@@ -131,25 +131,25 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t-2 border-[#FF5A00]/45 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <p className="text-[#F7E4C8] font-bold text-sm">{footer.copyright}</p>
+        <div className="mt-16 pt-8 border-t-2 border-[#FF5A00]/45 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:pr-64">
           <div className="flex flex-wrap items-center gap-4">
-            <nav aria-label="Legal navigation">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 list-none">
-                {footer.legal.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-[#FFF4E5] font-bold text-sm hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <p className="text-[#F7E4C8] font-bold text-sm">{footer.copyright}</p>
             <PaymentHistoryButton />
           </div>
+          <nav aria-label="Legal navigation">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 list-none">
+              {footer.legal.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#FFF4E5] font-bold text-sm hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>
