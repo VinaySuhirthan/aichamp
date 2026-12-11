@@ -2,15 +2,21 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { site } from "@/content/content";
+import type { MoneyRecord } from "@/lib/supabase";
 
-const PENDING_ORDER_KEY = "aibizchamp_pending_razorpay_order";
+const PAYMENT_HISTORY_KEY = "aibizchamp_payment_history";
 
-interface PendingOrderState {
+export interface LocalPaymentHistoryItem {
   orderId: string;
+  paymentId?: string | null;
+  paymentMethod?: string | null;
   serviceSlug: string;
   serviceName: string;
   customerName: string;
   customerPhone: string;
+  amountInr: number;
+  status: string;
+  verified: boolean;
   createdAt: string;
 }
 
@@ -85,13 +91,30 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
-type ModalStage =
-  | "idle"
-  | "form"
-  | "processing"
-  | "reconciling"
-  | "paused"
-  | "success";
+function readLocalHistory(): LocalPaymentHistoryItem[] {
+  try {
+    const raw = localStorage.getItem(PAYMENT_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function upsertLocalHistory(item: LocalPaymentHistoryItem): LocalPaymentHistoryItem[] {
+  const existing = readLocalHistory();
+  const filtered = existing.filter((x) => x.orderId !== item.orderId);
+  const next = [item, ...filtered].slice(0, 20);
+  try {
+    localStorage.setItem(PAYMENT_HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+  return next;
+}
+
+type ModalStage = "idle" | "form" | "processing" | "reconciling" | "success" | "history";
 
 interface ReceiptInfo {
   orderId: string;
@@ -112,83 +135,18 @@ export default function RazorpayCheckoutManager() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [pendingOrder, setPendingOrder] = useState<PendingOrderState | null>(null);
   const [receipt, setReceipt] = useState<ReceiptInfo | null>(null);
 
-  const reconcileOrder = useCallback(
-    async (
-      order: PendingOrderState,
-      reason: "page_reload" | "checkout_dismissed" | "manual_check"
-    ) => {
-      setStage("reconciling");
-      setErrorMsg(null);
-      try {
-        const res = await fetch("/api/razorpay/reconcile", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId: order.orderId, reason }),
-        });
-        const data = await res.json();
+  // Payment History & Status Check state
+  const [historyItems, setHistoryItems] = useState<LocalPaymentHistoryItem[]>([]);
+  const [lookupInput, setLookupInput] = useState("");
+  const [checkingOrderId, setCheckingOrderId] = useState<string | null>(null);
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
 
-        if (res.ok && data.verified && data.status === "paid") {
-          localStorage.removeItem(PENDING_ORDER_KEY);
-          setPendingOrder(null);
-          setReceipt({
-            orderId: data.orderId,
-            paymentId: data.paymentId,
-            paymentMethod: data.paymentMethod,
-            serviceName: order.serviceName,
-            customerName: order.customerName,
-            customerPhone: order.customerPhone,
-            recovered: true,
-          });
-          setStage("success");
-          return true;
-        }
-
-        if (reason === "page_reload") {
-          // Silently keep in storage if user hasn't paid yet on page reload
-          setStage("idle");
-          return false;
-        }
-
-        setPendingOrder(order);
-        setStage("paused");
-        return false;
-      } catch {
-        if (reason === "page_reload") {
-          setStage("idle");
-        } else {
-          setPendingOrder(order);
-          setStage("paused");
-        }
-        return false;
-      }
-    },
-    []
-  );
-
-  // Auto-recover any interrupted payment on page load / refresh
+  // Listen for global "open-razorpay-checkout" & "open-payment-history" events
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(PENDING_ORDER_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw) as PendingOrderState;
-      if (saved?.orderId) {
-        setServiceSlug(saved.serviceSlug);
-        setServiceName(saved.serviceName);
-        setCustomerName(saved.customerName);
-        setCustomerPhone(saved.customerPhone);
-        reconcileOrder(saved, "page_reload");
-      }
-    } catch {
-      localStorage.removeItem(PENDING_ORDER_KEY);
-    }
-  }, [reconcileOrder]);
-
-  // Listen for global "open-razorpay-checkout" events
-  useEffect(() => {
-    const handler = (e: Event) => {
+    const onCheckout = (e: Event) => {
       const custom = e as CustomEvent<OpenCheckoutDetail>;
       const slug = custom.detail?.serviceSlug || "ai-service";
       const name = custom.detail?.serviceName || "AI Biz Champ Service";
@@ -198,9 +156,140 @@ export default function RazorpayCheckoutManager() {
       setReceipt(null);
       setStage("form");
     };
-    window.addEventListener("open-razorpay-checkout", handler);
-    return () => window.removeEventListener("open-razorpay-checkout", handler);
+
+    const onHistory = () => {
+      setHistoryItems(readLocalHistory());
+      setLookupError(null);
+      setStage("history");
+    };
+
+    window.addEventListener("open-razorpay-checkout", onCheckout);
+    window.addEventListener("open-payment-history", onHistory);
+    return () => {
+      window.removeEventListener("open-razorpay-checkout", onCheckout);
+      window.removeEventListener("open-payment-history", onHistory);
+    };
   }, []);
+
+  const silentReconcileOnDismiss = useCallback(async (item: LocalPaymentHistoryItem) => {
+    try {
+      const res = await fetch("/api/razorpay/reconcile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: item.orderId, reason: "checkout_dismissed" }),
+      });
+      const data = await res.json();
+      if (res.ok && data.verified && data.status === "paid") {
+        const updated = upsertLocalHistory({
+          ...item,
+          paymentId: data.paymentId,
+          paymentMethod: data.paymentMethod,
+          status: "paid",
+          verified: true,
+        });
+        setHistoryItems(updated);
+        setReceipt({
+          orderId: data.orderId,
+          paymentId: data.paymentId,
+          paymentMethod: data.paymentMethod,
+          serviceName: item.serviceName,
+          customerName: item.customerName,
+          customerPhone: item.customerPhone,
+          recovered: true,
+        });
+        setStage("success");
+      }
+    } catch {
+      // Silent fail on dismiss; user can check status anytime in Payment History
+    }
+  }, []);
+
+  const handleCheckSingleOrder = async (orderId: string) => {
+    setCheckingOrderId(orderId);
+    setLookupError(null);
+    try {
+      const res = await fetch("/api/razorpay/reconcile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId, reason: "user_history_check" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLookupError(data.error || "Could not check payment status.");
+        return;
+      }
+
+      const current = readLocalHistory();
+      const existing = current.find((x) => x.orderId === orderId);
+      const rec = data.record as MoneyRecord | null;
+      const updatedItem: LocalPaymentHistoryItem = {
+        orderId,
+        paymentId: data.paymentId ?? rec?.razorpay_payment_id ?? existing?.paymentId ?? null,
+        paymentMethod: data.paymentMethod ?? rec?.payment_method ?? existing?.paymentMethod ?? null,
+        serviceSlug: rec?.service_slug ?? existing?.serviceSlug ?? "ai-service",
+        serviceName: rec?.service_name ?? existing?.serviceName ?? "AI Biz Champ Service",
+        customerName: rec?.customer_name ?? existing?.customerName ?? "Customer",
+        customerPhone: rec?.customer_phone ?? existing?.customerPhone ?? "",
+        amountInr: rec?.amount_inr ?? existing?.amountInr ?? 2,
+        status: data.verified ? "paid" : data.status || rec?.status || "pending",
+        verified: Boolean(data.verified),
+        createdAt: rec?.created_at ?? existing?.createdAt ?? new Date().toISOString(),
+      };
+      setHistoryItems(upsertLocalHistory(updatedItem));
+    } catch {
+      setLookupError("Network error while checking Razorpay status.");
+    } finally {
+      setCheckingOrderId(null);
+    }
+  };
+
+  const handleLookupByPhoneOrOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = lookupInput.trim();
+    if (!val) return;
+
+    setLookupLoading(true);
+    setLookupError(null);
+    try {
+      const param = val.startsWith("order_")
+        ? `orderId=${encodeURIComponent(val)}`
+        : `phone=${encodeURIComponent(val)}`;
+      const res = await fetch(`/api/razorpay/status?${param}`);
+      const data = await res.json();
+      if (!res.ok) {
+        setLookupError(data.error || "Lookup failed.");
+        return;
+      }
+
+      const records = (data.records as MoneyRecord[]) || [];
+      if (records.length === 0) {
+        setLookupError("No payment records found for that phone number or order ID.");
+        return;
+      }
+
+      let nextList = readLocalHistory();
+      for (const rec of records) {
+        nextList = upsertLocalHistory({
+          orderId: rec.razorpay_order_id,
+          paymentId: rec.razorpay_payment_id ?? null,
+          paymentMethod: rec.payment_method ?? null,
+          serviceSlug: rec.service_slug,
+          serviceName: rec.service_name,
+          customerName: rec.customer_name,
+          customerPhone: rec.customer_phone,
+          amountInr: Number(rec.amount_inr || 2),
+          status: rec.status,
+          verified: Boolean(rec.verified),
+          createdAt: rec.created_at || new Date().toISOString(),
+        });
+      }
+      setHistoryItems(nextList);
+    } catch {
+      setLookupError("Network error while fetching payment status.");
+    } finally {
+      setLookupLoading(false);
+    }
+  };
 
   const launchRazorpayWidget = useCallback(
     async (orderData: {
@@ -220,16 +309,18 @@ export default function RazorpayCheckoutManager() {
         return;
       }
 
-      const pending: PendingOrderState = {
+      const historyEntry: LocalPaymentHistoryItem = {
         orderId: orderData.orderId,
         serviceSlug: orderData.serviceSlug,
         serviceName: orderData.serviceName,
         customerName: orderData.customerName,
         customerPhone: orderData.customerPhone,
+        amountInr: 2,
+        status: "created",
+        verified: false,
         createdAt: new Date().toISOString(),
       };
-      localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(pending));
-      setPendingOrder(pending);
+      setHistoryItems(upsertLocalHistory(historyEntry));
 
       const rzp = new window.Razorpay({
         key: orderData.keyId,
@@ -257,8 +348,8 @@ export default function RazorpayCheckoutManager() {
         modal: {
           confirm_close: true,
           ondismiss: () => {
-            // Pro Max Ultra: Always reconcile with Razorpay if user exits in between!
-            reconcileOrder(pending, "checkout_dismissed");
+            // Silently check in background; zero annoying popup on cancel
+            silentReconcileOnDismiss(historyEntry);
           },
         },
         handler: async (response) => {
@@ -272,8 +363,15 @@ export default function RazorpayCheckoutManager() {
             const verifyData = await verifyRes.json();
 
             if (verifyRes.ok && verifyData.verified) {
-              localStorage.removeItem(PENDING_ORDER_KEY);
-              setPendingOrder(null);
+              setHistoryItems(
+                upsertLocalHistory({
+                  ...historyEntry,
+                  paymentId: verifyData.paymentId,
+                  paymentMethod: verifyData.paymentMethod,
+                  status: "paid",
+                  verified: true,
+                })
+              );
               setReceipt({
                 orderId: verifyData.orderId,
                 paymentId: verifyData.paymentId,
@@ -285,23 +383,24 @@ export default function RazorpayCheckoutManager() {
               });
               setStage("success");
             } else {
-              // Fallback reconcile in case verify had a transient network issue
-              await reconcileOrder(pending, "manual_check");
+              await silentReconcileOnDismiss(historyEntry);
+              setStage("idle");
             }
           } catch {
-            await reconcileOrder(pending, "manual_check");
+            await silentReconcileOnDismiss(historyEntry);
+            setStage("idle");
           }
         },
       });
 
       rzp.on("payment.failed", () => {
-        reconcileOrder(pending, "manual_check");
+        upsertLocalHistory({ ...historyEntry, status: "attempted" });
       });
 
-      setStage("idle"); // Hide our overlay while Razorpay modal is active
+      setStage("idle");
       rzp.open();
     },
-    [reconcileOrder]
+    [silentReconcileOnDismiss]
   );
 
   const handleStartPayment = async (e: React.FormEvent) => {
@@ -362,7 +461,11 @@ export default function RazorpayCheckoutManager() {
       aria-modal="true"
       aria-label="Razorpay Service Checkout"
     >
-      <div className="relative w-full max-w-md rounded-3xl border-2 border-[#FF5A00] bg-[#141414] p-6 sm:p-7 text-[#FFF4E5] shadow-[0_25px_70px_-15px_rgba(255,90,0,0.45)]">
+      <div
+        className={`relative w-full ${
+          stage === "history" ? "max-w-2xl" : "max-w-md"
+        } max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-[#FF5A00] bg-[#141414] p-6 sm:p-7 text-[#FFF4E5] shadow-[0_25px_70px_-15px_rgba(255,90,0,0.45)]`}
+      >
         <button
           type="button"
           onClick={closeModal}
@@ -457,55 +560,16 @@ export default function RazorpayCheckoutManager() {
           </>
         )}
 
-        {/* Reconciling Stage */}
+        {/* Reconciling Stage (only right after Razorpay handler fires) */}
         {stage === "reconciling" && (
           <div className="py-8 text-center space-y-3">
             <div className="w-12 h-12 rounded-full border-4 border-[#FF5A00] border-t-transparent animate-spin mx-auto" />
             <h3 className="font-heading text-xl font-black text-[#FFF4E5]">
-              Verifying Payment with Razorpay...
+              Confirming Your Payment...
             </h3>
             <p className="text-xs text-[#F7E4C8] font-semibold">
-              Checking transaction status &amp; securing your receipt in Supabase.
+              Recording your verified ₹2 receipt in Supabase.
             </p>
-          </div>
-        )}
-
-        {/* Paused / Dismissed Stage */}
-        {stage === "paused" && pendingOrder && (
-          <div className="space-y-4 pt-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#FF5A00]/80 bg-[#090909] text-[#FF8533] text-xs font-mono font-black uppercase">
-              <span>Checkout Paused</span>
-            </div>
-            <h3 className="font-heading text-2xl font-black text-[#FFF4E5]">
-              No Money Was Lost
-            </h3>
-            <p className="text-sm text-[#F7E4C8] font-semibold leading-relaxed">
-              We checked Razorpay for order{" "}
-              <span className="font-mono text-[#FFF4E5]">{pendingOrder.orderId}</span>. If
-              you already paid via UPI/card and it hasn&apos;t synced yet, click{" "}
-              <strong className="text-[#FFF4E5]">Check Payment Status</strong>, or start a
-              fresh checkout.
-            </p>
-            <div className="flex flex-col gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => reconcileOrder(pendingOrder, "manual_check")}
-                className="w-full py-3 rounded-full bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border-2 border-[#FFF4E5]/85 font-black text-xs uppercase tracking-wider cursor-pointer"
-              >
-                Check Payment Status
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  localStorage.removeItem(PENDING_ORDER_KEY);
-                  setPendingOrder(null);
-                  setStage("form");
-                }}
-                className="w-full py-3 rounded-full bg-[#090909] border-2 border-[#FF5A00] text-[#FFF4E5] font-black text-xs uppercase tracking-wider cursor-pointer hover:bg-[#FF5A00] transition-colors"
-              >
-                Retry Payment (₹2)
-              </button>
-            </div>
           </div>
         )}
 
@@ -569,6 +633,96 @@ export default function RazorpayCheckoutManager() {
                 Done
               </button>
             </div>
+          </div>
+        )}
+
+        {/* Payment History & Status Check Stage */}
+        {stage === "history" && (
+          <div className="space-y-4 pt-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#FF5A00]/80 bg-[#090909] text-[#FF8533] text-xs font-mono font-black uppercase">
+              <span>Payment History &amp; Status</span>
+            </div>
+
+            <h2 className="font-heading text-2xl font-black text-[#FFF4E5] pr-8">
+              Check Your Payment Status
+            </h2>
+            <p className="text-xs sm:text-sm text-[#F7E4C8] font-semibold">
+              View your recent bookings or search by Phone Number / Razorpay Order ID to verify status live.
+            </p>
+
+            <form onSubmit={handleLookupByPhoneOrOrder} className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                value={lookupInput}
+                onChange={(e) => setLookupInput(e.target.value)}
+                placeholder="Enter Phone Number or order_..."
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[#090909] border-2 border-[#FF5A00]/60 focus:border-[#FF5A00] outline-none text-[#FFF4E5] text-sm font-semibold placeholder:text-[#F7E4C8]/40"
+              />
+              <button
+                type="submit"
+                disabled={lookupLoading}
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5A00] to-[#FF7A2E] text-[#FFF4E5] border border-[#FFF4E5]/80 font-black text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              >
+                {lookupLoading ? "Checking..." : "Check Status"}
+              </button>
+            </form>
+
+            {lookupError && (
+              <div className="p-3 rounded-xl border border-red-500/70 bg-red-950/50 text-red-200 text-xs font-bold">
+                {lookupError}
+              </div>
+            )}
+
+            {historyItems.length === 0 ? (
+              <div className="rounded-2xl bg-[#090909] border border-[#FF5A00]/40 p-6 text-center text-xs sm:text-sm text-[#F7E4C8] font-semibold">
+                No recent payments saved on this browser yet. Enter your phone number above to check past payments.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {historyItems.map((item) => (
+                  <div
+                    key={item.orderId}
+                    className="rounded-2xl bg-[#090909] border border-[#FF5A00]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1 text-xs font-mono">
+                      <div className="font-sans text-sm font-black text-[#FFF4E5]">
+                        {item.serviceName} · ₹{item.amountInr}
+                      </div>
+                      <div className="text-[#F7E4C8]">
+                        {item.customerName} ({item.customerPhone})
+                      </div>
+                      <div className="text-[#F7E4C8]/75">Order: {item.orderId}</div>
+                      {item.paymentId && (
+                        <div className="text-[#FF8533]">Pay: {item.paymentId}</div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold border ${
+                          item.verified
+                            ? "bg-emerald-950/60 border-emerald-500 text-emerald-300"
+                            : "bg-[#FF5A00]/15 border-[#FF5A00]/60 text-[#FFF4E5]"
+                        }`}
+                      >
+                        {item.verified ? `✓ ${item.status}` : item.status}
+                      </span>
+
+                      {!item.verified && (
+                        <button
+                          type="button"
+                          onClick={() => handleCheckSingleOrder(item.orderId)}
+                          disabled={checkingOrderId === item.orderId}
+                          className="px-3 py-1 rounded-full bg-[#141414] border border-[#FF5A00] text-[#FF8533] hover:bg-[#FF5A00] hover:text-[#FFF4E5] text-xs font-mono font-bold cursor-pointer disabled:opacity-50"
+                        >
+                          {checkingOrderId === item.orderId ? "Syncing..." : "Check Status"}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
