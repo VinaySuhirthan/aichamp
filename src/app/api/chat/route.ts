@@ -11,11 +11,11 @@ Founder & Leadership:
 - 11 patents in advanced digital domains (4 granted).
 - Recipient of international postdoctoral fellowships, global keynote speaker, and doctoral mentor.
 
-Core Services Offered (20 specialized services ONLY):
+Core Services Offered (21 specialized services ONLY):
 1. Brand & Visual: Poster Design (#1), Personal Branding (#10), Logo Designing (#13).
-2. Video & AI Film: Short Video Creation (#2), Social Media Reels Creation (#3), AI Avatar Creation (#8), UGC Video Creation (#11), Ad Video Creation (#12), AI Film Making (#18).
-3. Web, Apps & AI: Website Design & Development (#4), Chatbot Creation & Integration (#6), AI Agent Development & Integration (#7), Custom ChatGPT Creation (#16), Digital Store (#17), Mobile App (#19).
-4. Content, Music & Research: Blog Creation & Maintenance (#5), E-book Creation, Publishing & Selling (#9), Personalized Music with Poem Creation & Distribution (#14), Research Paper Writing & Assistance (#15), Newsletter Making (#20).
+2. Video & AI Film: Social Media Content & Reels Creation (#3), AI Avatar Creation (#8), UGC Video Creation (#11), Ad Video Creation (#12), AI Film Making (#18), YouTube Channel Maintenance (#20).
+3. Web, Apps & AI: AI Fluency Master Classes (#2), Website Design & Development (#4), Chatbot Creation & Integration (#6), AI Agent Development & Integration (#7), Custom ChatGPT Creation (#16), Digital Store (Champ Store) (#17), AI SEO (#19), Student AI Workshop (#21).
+4. Content, Music & Research: Blog Creation & Maintenance (#5), E-book Creation, Publishing & Selling (#9), Personalized Music with Poem Creation & Distribution (#14), Research Paper Writing & Assistance (#15).
 
 Our 4-Step Process:
 1. Discover: In-depth consultation to understand business goals and requirements.
@@ -51,7 +51,7 @@ function generateDomainResponse(message: string, _history: ChatMessage[] = []): 
     q.startsWith("hi ") ||
     q.startsWith("hello ")
   ) {
-    return `Hello! Welcome to **AI Biz Champ**.\n\nI'm **Champ**, your AI consultant guided by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ years experience and 200+ AI tools).\n\nHow can I assist your business or project today?\n- **Explore our 20 AI Services** (Design, Video & AI Film, Web, Mobile Apps, Custom ChatGPT, Research & More)\n- **Learn about Dr. G. Nalinipriya**\n- **Project Timelines & Pricing**\n- **Book a Discovery Consultation**`;
+    return `Hello! Welcome to **AI Biz Champ**.\n\nI'm **Champ**, your AI consultant guided by **Dr. G. Nalinipriya** (B.E., M.E., Ph.D. — Professor in IT & AI Specialist with 30+ years experience and 200+ AI tools).\n\nHow can I assist your business or project today?\n- **Explore our 21 AI Services** (Design, Video & YouTube, Web, AI SEO, Custom ChatGPT, Workshops, Research & More)\n- **Learn about Dr. G. Nalinipriya**\n- **Project Timelines & Pricing**\n- **Book a Discovery Consultation**`;
   }
 
   // Founder / Leadership
@@ -75,10 +75,10 @@ function generateDomainResponse(message: string, _history: ChatMessage[] = []): 
     q.includes("help me with") ||
     q.includes("list")
   ) {
-    return `We deliver **20 specialized AI services** organized across 4 core areas:\n\n1. **Brand & Visual**:\n   - Poster Design, Personal Branding, Logo Designing\n\n2. **Video & AI Film**:\n   - Short Video Creation, Social Media Reels Creation, AI Avatar Creation, UGC Video Creation, Ad Video Creation, AI Film Making\n\n3. **Web, Apps & AI**:\n   - Website Design & Development, Chatbot Creation & Integration, AI Agent Development & Integration, Custom ChatGPT Creation, Digital Store, Mobile App\n\n4. **Content, Music & Research**:\n   - Blog Creation & Maintenance, E-book Creation, Publishing & Selling, Personalized Music (with Poem Creation & Distribution), Research Paper Writing & Assistance, Newsletter Making\n\nWhich service would you like to explore in detail?`;
+    return `We deliver **21 specialized AI services** organized across 4 core areas:\n\n1. **Brand & Visual**:\n   - Poster Design, Personal Branding, Logo Designing\n\n2. **Video & AI Film**:\n   - Social Media Content & Reels Creation, AI Avatar Creation, UGC Video Creation, Ad Video Creation, AI Film Making, YouTube Channel Maintenance\n\n3. **Web, Apps & AI**:\n   - AI Fluency Master Classes, Website Design & Development, Chatbot Creation & Integration, AI Agent Development & Integration, Custom ChatGPT Creation, Digital Store (Champ Store), AI SEO, Student AI Workshop\n\n4. **Content, Music & Research**:\n   - Blog Creation & Maintenance, E-book Creation, Publishing & Selling, Personalized Music (with Poem Creation & Distribution), Research Paper Writing & Assistance\n\nWhich service would you like to explore in detail?`;
   }
 
-  // Web, Mobile App, Digital Store, Custom ChatGPT & AI Agents
+  // Web, Champ Store, AI SEO, Custom ChatGPT & AI Agents
   if (
     q.includes("agent") ||
     q.includes("chatbot") ||
@@ -87,13 +87,14 @@ function generateDomainResponse(message: string, _history: ChatMessage[] = []): 
     q.includes("bot") ||
     q.includes("website") ||
     q.includes("web") ||
-    q.includes("mobile") ||
-    q.includes("app") ||
+    q.includes("seo") ||
+    q.includes("workshop") ||
+    q.includes("fluency") ||
     q.includes("store") ||
     q.includes("software") ||
     q.includes("automation")
   ) {
-    return `Our **Web, Apps & AI Solutions** empower modern businesses with automated scale:\n\n- **Website Design & Development** & **Digital Store**: High-speed websites and automated digital product storefronts.\n- **Mobile App**: Cross-platform iOS & Android apps integrated with clean UX and AI features.\n- **Chatbot Creation & Integration** & **Custom ChatGPT Creation**: Bespoke conversational assistants trained on your business knowledge.\n- **AI Agent Development & Integration**: Multi-step autonomous workflow orchestration.\n\nWould you like to book a free discovery call to scope your project?`;
+    return `Our **Web, AI SEO, Workshops & Agent Solutions** empower modern businesses and learners:\n\n- **Website Design & Development** & **Digital Store (Champ Store)**: High-speed websites and automated digital product storefronts.\n- **AI SEO**: Technical SEO, JSON-LD schema, and generative search optimization.\n- **AI Fluency Master Classes** & **Student AI Workshop**: Live hands-on AI training for professionals, faculty, and students.\n- **Chatbot Creation & Integration** & **Custom ChatGPT Creation**: Bespoke conversational assistants trained on your business knowledge.\n- **AI Agent Development & Integration**: Multi-step autonomous workflow orchestration.\n\nWould you like to book a free discovery call to scope your project?`;
   }
 
   // Video, Reels, Avatars, UGC, Ads, AI Film Making
@@ -123,7 +124,7 @@ function generateDomainResponse(message: string, _history: ChatMessage[] = []): 
     return `Under the direct mentorship of **Dr. G. Nalinipriya** (Doctoral Supervisor & Senior IT Professor), our **Academic Research Assistance** includes:\n\n- Comprehensive literature review synthesis and novelty formulation.\n- Mathematical modeling, experimental design, and empirical methodology guidance.\n- Manuscript structuring conforming to IEEE, Springer, Elsevier, and Scopus standards.\n- Plagiarism check and academic rigor verification.\n\nFeel free to scroll down to our **Contact Section** to submit your research inquiry!`;
   }
 
-  // Blogs, Newsletters, E-books & Personalized Music
+  // Blogs, E-books & Personalized Music
   if (
     q.includes("ebook") ||
     q.includes("e-book") ||
@@ -134,9 +135,9 @@ function generateDomainResponse(message: string, _history: ChatMessage[] = []): 
     q.includes("poem") ||
     q.includes("song") ||
     q.includes("blog") ||
-    q.includes("newsletter")
+    q.includes("youtube")
   ) {
-    return `We provide complete content, music, and publishing solutions:\n\n- **Blog Creation & Maintenance** & **Newsletter Making**: Consistent articles and high-engagement email newsletters.\n- **E-book Creation, Publishing & Selling**: Manuscript structuring, interior formatting, vector covers, and global platform sales.\n- **Personalized Music (with Poem Creation & Distribution)**: Custom poems paired with original AI-composed tracks and platform distribution.\n\nWould you like guidance on any of these services?`;
+    return `We provide complete content, YouTube, music, and publishing solutions:\n\n- **Blog Creation & Maintenance**: Consistent research-backed articles and ongoing editorial maintenance.\n- **YouTube Channel Maintenance**: Custom CTR thumbnails, YouTube SEO, and scheduled uploads.\n- **E-book Creation, Publishing & Selling**: Manuscript structuring, interior formatting, vector covers, and global platform sales.\n- **Personalized Music (with Poem Creation & Distribution)**: Custom poems paired with original AI-composed tracks and platform distribution.\n\nWould you like guidance on any of these services?`;
   }
 
   // Pricing & Timeline
@@ -243,7 +244,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         reply:
-          "Hello! I'm Champ, your AI consultant at AI Biz Champ. Feel free to ask about our 20 AI services, Dr. G. Nalinipriya's leadership, pricing, or scroll to the Contact Section below to book a consultation!",
+          "Hello! I'm Champ, your AI consultant at AI Biz Champ. Feel free to ask about our 21 AI services, Dr. G. Nalinipriya's leadership, pricing, or scroll to the Contact Section below to book a consultation!",
         source: "resilient-fallback",
       },
       { status: 200 }

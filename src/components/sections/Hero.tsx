@@ -142,25 +142,27 @@ export default function Hero() {
 
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-[1000px] mx-auto flex flex-col items-center">
-        {/* Top Floating Category Badge with Bright Orange Outline */}
+        {/* Top Floating Category Badge with Glowing Electric Orange Border */}
         <div
           ref={badgeRef}
-          className="rgb-border-pill rgb-soft-glow inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#141414]/95 backdrop-blur-md mb-4 shadow-[0_4px_22px_rgba(255,90,0,0.4)] cursor-default select-none border-2 border-[#FF5A00]"
+          className="inline-flex items-center justify-center gap-2.5 px-5 py-2 rounded-full bg-[#0D0D0D]/80 backdrop-blur-md mb-6 border-2 border-[#FF6600] shadow-[0_0_24px_rgba(255,102,0,0.45)] cursor-default select-none"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A00] shadow-[0_0_12px_#FF5A00] animate-pulse" />
-          <span className="text-sm font-black tracking-wider uppercase text-[#FFF4E5]">
-            AI Biz Champ
+          <span className="text-sm font-black text-[#FF6600]" aria-hidden="true">
+            ✦
+          </span>
+          <span className="text-xs sm:text-sm font-black tracking-[0.16em] uppercase text-[#FFFFFF]">
+            NEXT-GEN AI SOLUTIONS
+          </span>
+          <span className="text-sm font-black text-[#FF6600]" aria-hidden="true">
+            ✦
           </span>
         </div>
 
-        {/* Master Headline: Brand + 3 Clean Lines */}
+        {/* Master Headline: 3 Clean Lines */}
         <h1
           ref={headlineRef}
           className="font-sans font-black tracking-[-0.025em] uppercase leading-[0.98] flex flex-col items-center select-none"
         >
-          <span className="block text-xs sm:text-sm font-extrabold tracking-[0.18em] text-[#FF8533] mb-2">
-            AI Biz Champ (AIBizChamp) · AI Services Agency
-          </span>
           <span className="block text-4xl sm:text-6xl md:text-7xl font-black text-[#FFF4E5] pb-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             Empowering The
           </span>

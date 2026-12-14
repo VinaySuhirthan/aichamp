@@ -57,7 +57,7 @@ export const blogPosts: BlogPost[] = [
     slug: "short-videos-vs-reels-vs-ugc-for-growth",
     title: "Short Videos, Reels, or UGC: Choosing the Right AI Video Format",
     description:
-      "Compare Short Video Creation, Social Media Reels, UGC Video, and AI Avatars to pick the highest-impact format for your brand.",
+      "Compare Social Media Reels, UGC Video, AI Film Making, and AI Avatars to pick the highest-impact format for your brand.",
     publishedAt: "2026-12-03",
     updatedAt: "2026-12-03",
     author: "Dr. G. Nalinipriya",
@@ -65,10 +65,10 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min read",
     indexable: false, // TODO: Review draft and set indexable: true when ready
     relatedServiceSlugs: [
-      "short-video-creation",
       "social-media-reels",
       "ugc-video-creation",
       "ai-avatar-creation",
+      "ai-film-making",
     ],
     sections: [
       {

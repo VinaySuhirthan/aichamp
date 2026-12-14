@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
               color: "#FFF4E5",
             }}
           >
-            <span>20 Specialized</span>
+            <span>21 Specialized</span>
             <span style={{ color: "#FF5A00" }}>AI Services</span>
           </div>
           <div

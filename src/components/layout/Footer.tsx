@@ -73,7 +73,7 @@ export default function Footer() {
                     href="/services"
                     className="text-[#FFF4E5] font-bold text-base hover:text-[#FF5A00] transition-colors no-underline focus-visible:outline-[#FF5A00]"
                   >
-                    All 20 Services
+                    All 21 Services
                   </Link>
                 </li>
                 <li>

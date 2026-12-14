@@ -6,9 +6,9 @@ import { allServices, serviceCategories } from "@/data/services";
 import { absoluteUrl, seoConfig } from "@/lib/seo";
 import PayServiceButton from "@/components/payments/PayServiceButton";
 
-const pageTitle = "AI Services Directory (20 Services)";
+const pageTitle = "AI Services Directory (21 Services)";
 const pageDescription =
-  "Explore all 20 AI-powered services by AI Biz Champ (AIBizChamp): poster & logo design, AI video, websites, chatbots, AI agents, e-books, and research assistance.";
+  "Explore all 21 AI-powered services by AI Biz Champ (AIBizChamp): poster & logo design, AI video, YouTube growth, websites, AI SEO, chatbots, AI agents, workshops, e-books, and research assistance.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -91,7 +91,7 @@ export default function ServicesHubPage() {
           <header className="mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border-2 border-[#FF5A00] bg-[#141414] text-[#FFF4E5] text-xs font-black tracking-wider uppercase mb-4">
               <span className="w-2 h-2 rounded-full bg-[#FF5A00]" />
-              <span>20 Specialized Capabilities</span>
+              <span>21 Specialized Capabilities</span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-5xl font-black tracking-tight text-[#FFF4E5] leading-tight mb-4">
@@ -99,7 +99,7 @@ export default function ServicesHubPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#F7E4C8] font-semibold leading-relaxed max-w-3xl">
-              Explore all 20 AI-powered creative, video, web, software, and research services offered by{" "}
+              Explore all 21 AI-powered creative, video, web, AI SEO, workshop, and research services offered by{" "}
               <strong className="text-[#FFF4E5]">AI Biz Champ (AIBizChamp)</strong> across India and worldwide.
             </p>
           </header>
@@ -128,7 +128,7 @@ export default function ServicesHubPage() {
                         <div>
                           <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-[#FF5A00]/50 bg-[#090909] mb-4">
                             <Image
-                              src={`${svc.imageSrc}?v=2`}
+                              src={`${svc.imageSrc}?v=3`}
                               alt={svc.imageAlt}
                               fill
                               className="object-cover group-hover:scale-[1.03] transition-transform duration-300"

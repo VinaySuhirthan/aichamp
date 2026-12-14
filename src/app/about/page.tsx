@@ -7,7 +7,7 @@ import { absoluteUrl, seoConfig } from "@/lib/seo";
 
 const pageTitle = "About AI Biz Champ (AIBizChamp)";
 const pageDescription =
-  "Learn about AI Biz Champ (AIBizChamp / AI Biz Champion), our mission, and founder Dr. G. Nalinipriya—delivering 20 AI-powered digital services across India and worldwide.";
+  "Learn about AI Biz Champ (AIBizChamp / AI Biz Champion), our mission, and founder Dr. G. Nalinipriya—delivering 21 AI-powered digital services across India and worldwide.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -111,7 +111,7 @@ export default function AboutPage() {
               {seoConfig.brandName} — also known as AIBizChamp and AI Biz Champion — is an online,
               India-wide and global AI digital services agency led by{" "}
               <strong className="text-[#FFF4E5]">{about.name}</strong>. We combine modern AI workflows
-              with rigorous human oversight to deliver 20 specialized creative, video, web, AI agent,
+              with rigorous human oversight to deliver 21 specialized creative, video, web, AI agent,
               and research services.
             </p>
           </header>
@@ -170,7 +170,7 @@ export default function AboutPage() {
                 </h2>
                 <p className="text-sm font-bold text-[#FF8533] mb-5">{about.title}</p>
 
-                <div className="space-y-4 text-sm sm:text-base text-[#F7E4C8] font-semibold leading-relaxed mb-6">
+                <div className="space-y-4 text-sm sm:text-base text-[#F7E4C8] font-semibold leading-relaxed text-justify mb-6">
                   {about.bio.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
@@ -224,7 +224,7 @@ export default function AboutPage() {
                 href="/#services"
                 className="px-5 py-3 rounded-full border-2 border-[#FF5A00] bg-[#090909] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
               >
-                Explore 20 Services
+                Explore 21 Services
               </Link>
               <Link
                 href="/#contact"

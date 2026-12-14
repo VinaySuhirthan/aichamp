@@ -33,7 +33,7 @@ export const seoConfig = {
   defaultTitle: "AI Biz Champ (AIBizChamp) – AI Design, Video, Web & Agent Services | aibizchamp.com",
   titleTemplate: "%s | AI Biz Champ",
   defaultDescription:
-    "AI Biz Champ (AIBizChamp) delivers 20 AI-powered services—poster & logo design, AI video, websites, chatbots, AI agents, and research assistance—led by Dr. G. Nalinipriya.",
+    "AI Biz Champ (AIBizChamp) delivers 21 AI-powered services—poster & logo design, AI video, YouTube growth, websites, AI SEO, chatbots, AI agents, workshops, and research assistance—led by Dr. G. Nalinipriya.",
   keywords: [
     "AI Biz Champ",
     "AIBizChamp",

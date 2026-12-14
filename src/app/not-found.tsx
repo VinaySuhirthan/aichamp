@@ -20,7 +20,7 @@ export default function NotFound() {
           We Couldn&apos;t Find That Page
         </h1>
         <p className="text-sm sm:text-base text-[#F7E4C8] font-semibold mb-7">
-          The link may have moved or no longer exists. Explore our homepage or browse all 20 AI Biz Champ services below.
+          The link may have moved or no longer exists. Explore our homepage or browse all 21 AI Biz Champ services below.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link

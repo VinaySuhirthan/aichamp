@@ -245,7 +245,7 @@ export default function About() {
               {about.bio.map((para, i) => (
                 <p
                   key={i}
-                  className="text-[#F7E4C8] text-base sm:text-lg font-semibold about-reveal leading-relaxed"
+                  className="text-[#F7E4C8] text-base sm:text-lg font-semibold about-reveal leading-relaxed text-justify"
                 >
                   {para}
                 </p>

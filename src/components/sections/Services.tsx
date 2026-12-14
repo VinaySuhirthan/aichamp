@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import Image from "next/image";
 import Floating3DShape from "@/components/ui/Floating3DShape";
-import { allServices, type ServiceItem } from "@/data/services";
+import { allServices, serviceCategories, type ServiceItem } from "@/data/services";
 import { openRazorpayCheckout } from "@/components/payments/PayServiceButton";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,7 +36,7 @@ function ServiceCard({
           }`}
         >
           <Image
-            src={`${item.imageSrc}?v=2`}
+            src={`${item.imageSrc}?v=3`}
             alt={item.imageAlt}
             fill
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -343,7 +343,7 @@ export default function Services() {
             </h2>
 
             <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#F7E4C8] max-w-3xl font-sans leading-snug line-clamp-1">
-              20 specialized AI solutions across visual branding, video &amp; film, web, mobile apps, ChatGPT, and content publishing tailored to accelerate your growth.
+              21 specialized AI solutions across visual branding, video &amp; YouTube, web, AI SEO, chatbots, workshops, and publishing tailored to accelerate your growth.
             </p>
           </div>
 
@@ -351,13 +351,7 @@ export default function Services() {
           <div className="mb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-2 border-b-2 border-[#FF5A00]/50 shrink-0">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: "all", label: "All Services", count: 20 },
-                { id: "visual", label: "Brand & Visual", count: 3 },
-                { id: "video", label: "Video & AI Film", count: 6 },
-                { id: "tech", label: "Web, Apps & AI", count: 6 },
-                { id: "publishing", label: "Content, Music & Research", count: 5 },
-              ].map((cat) => (
+              {serviceCategories.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => {
@@ -422,7 +416,7 @@ export default function Services() {
                   No capabilities match &ldquo;{searchQuery}&rdquo;
                 </p>
                 <p className="text-sm font-semibold text-[#F7E4C8] mb-3">
-                  Try searching for &quot;Poster&quot;, &quot;Chatbot&quot;, &quot;Mobile App&quot;, or &quot;Avatar&quot;.
+                  Try searching for &quot;Poster&quot;, &quot;Chatbot&quot;, &quot;AI SEO&quot;, or &quot;Workshop&quot;.
                 </p>
                 <button
                   onClick={() => {

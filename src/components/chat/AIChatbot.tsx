@@ -45,7 +45,7 @@ export default function AIChatbot() {
     {
       id: "welcome",
       role: "assistant",
-      content: `Hello! I'm **Champ**, your AI consultant at AI Biz Champ.\n\nLed by **Dr. G. Nalinipriya** (Professor in IT & AI Specialist with 30+ yrs experience and 200+ AI tools), we deliver **20 specialized AI services** across **Visual Design, Video & AI Film, Web, Mobile Apps & ChatGPT, and Content, Music & Research**.\n\nFeel free to speak to me using the 🎙️ **Microphone** button or type your question below!`,
+      content: `Hello! I'm **Champ**, your AI consultant at AI Biz Champ.\n\nLed by **Dr. G. Nalinipriya** (B.E., M.E., Ph.D. — Professor in IT & AI Specialist with 30+ yrs experience and 200+ AI tools), we deliver **21 specialized AI services** across **Visual Design, Video & YouTube, Web, AI SEO & Workshops, and Content, Music & Research**.\n\nFeel free to speak to me using the 🎙️ **Microphone** button or type your question below!`,
       timestamp: "Just now",
     },
   ]);

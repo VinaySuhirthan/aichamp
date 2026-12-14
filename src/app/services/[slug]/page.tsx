@@ -207,7 +207,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="lg:col-span-5">
               <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#FF5A00]/80 bg-[#141414] shadow-[0_0_30px_rgba(255,90,0,0.2)]">
                 <Image
-                  src={`${service.imageSrc}?v=2`}
+                  src={`${service.imageSrc}?v=3`}
                   alt={service.imageAlt}
                   fill
                   priority
@@ -368,7 +368,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 href="/services"
                 className="px-5 py-3 rounded-full border-2 border-[#FF5A00] bg-[#090909] text-[#FFF4E5] font-black text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FF5A00] transition-colors no-underline"
               >
-                All 20 Services
+                All 21 Services
               </Link>
             </div>
           </section>
