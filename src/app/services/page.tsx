@@ -128,7 +128,7 @@ export default function ServicesHubPage() {
                         <div>
                           <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-[#FF5A00]/50 bg-[#090909] mb-4">
                             <Image
-                              src={svc.imageSrc}
+                              src={`${svc.imageSrc}?v=2`}
                               alt={svc.imageAlt}
                               fill
                               className="object-cover group-hover:scale-[1.03] transition-transform duration-300"

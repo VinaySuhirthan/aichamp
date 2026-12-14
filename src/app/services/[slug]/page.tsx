@@ -207,7 +207,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="lg:col-span-5">
               <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#FF5A00]/80 bg-[#141414] shadow-[0_0_30px_rgba(255,90,0,0.2)]">
                 <Image
-                  src={service.imageSrc}
+                  src={`${service.imageSrc}?v=2`}
                   alt={service.imageAlt}
                   fill
                   priority

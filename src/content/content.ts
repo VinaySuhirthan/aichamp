@@ -42,22 +42,23 @@ export const hero = {
 export const about = {
   label: "About",
   name: "Dr. G. Nalinipriya",
-  title: "Founder and AI Consultant",
+  title: "B.E., M.E., Ph.D. · Founder and AI Consultant",
   portrait: {
     src: "/images/main.webp",
-    alt: "Portrait of Dr. G. Nalinipriya — Founder and AI Consultant",
+    alt: "Portrait of Dr. G. Nalinipriya, B.E., M.E., Ph.D. — Founder and AI Consultant",
   },
   bio: [
     "Dr. G. Nalinipriya is an internationally recognized thought leader and professor in Information Technology, renowned for breakthrough expertise in Artificial Intelligence and Machine Learning. With more than three decades of experience across academia, research, and industry, she is celebrated for her ability to harness over 200 advanced AI tools to transform and monetize the skills of individuals worldwide.",
     "As a PhD Supervisor at a world top-ranking university and a recipient of prestigious postdoctoral fellowships from international academic institutions, Dr. Nalinipriya has shaped the careers of students and faculty across the globe. Her mentorship is marked by a productive and highly successful approach—enabling scholars to leverage AI for research, innovation, and professional advancement.",
     "Dr. Nalinipriya is not a traditional educator; she is an AI-enabled professor who pioneers the use of artificial intelligence tools in guiding doctoral research, achieving unprecedented results. Her deep passion for AI and its impact in academia led her to extensively research and publish influential papers in international journals, focusing on Machine Learning and advanced AI applications.",
-    "This semester, she is delivering courses on Artificial Intelligence and its Applications, combining robust theoretical foundations with hands-on expertise in contemporary AI technologies. Her innovative contributions include seven patents in advanced digital domains, with four granted, and her global impact is reflected in keynote speaking engagements, editorial leadership, and conference organization across multiple continents.",
+    "This semester, she is delivering courses on Artificial Intelligence and its Applications, combining robust theoretical foundations with hands-on expertise in contemporary AI technologies. Her innovative contributions include eleven patents in advanced digital domains, with four granted, and her global impact is reflected in keynote speaking engagements, editorial leadership, and conference organization across multiple continents.",
     "Honored with awards for international academic teamwork, elite mentorship, and excellence in peer review, Dr. Nalinipriya remains committed to empowering students, faculty, entrepreneurs, and professionals. Her vision is to help others realize the full potential of AI—turning knowledge into profitable opportunities in today’s digital era—through online coaching, consultancy, and training.",
   ],
   credentials: [
+    { label: "Qualifications", value: "B.E., M.E., Ph.D." },
     { label: "Experience", value: "30+ Years across Academia, Research & Industry" },
     { label: "AI Mastery", value: "200+ Advanced AI Tools Harnessed & Taught" },
-    { label: "Patents", value: "7 Patents in Digital Domains (4 Granted)" },
+    { label: "Patents", value: "11 Patents in Digital Domains (4 Granted)" },
     { label: "Doctoral Leadership", value: "PhD Supervisor at World Top-Ranking University" },
   ],
   gallery: [

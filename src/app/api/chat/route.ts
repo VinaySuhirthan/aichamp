@@ -8,7 +8,7 @@ Founder & Leadership:
 - Dr. G. Nalinipriya: Professor in Information Technology, AI & Machine Learning Specialist, PhD Supervisor at a world top-ranking university.
 - 30+ years of distinguished experience across academia, research, and industry.
 - Mastered 200+ advanced AI tools.
-- 7 patents in advanced digital domains (4 granted).
+- 11 patents in advanced digital domains (4 granted).
 - Recipient of international postdoctoral fellowships, global keynote speaker, and doctoral mentor.
 
 Core Services Offered (20 specialized services ONLY):

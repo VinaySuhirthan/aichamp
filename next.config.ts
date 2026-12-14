@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["169.254.181.71", "localhost"],
   images: {
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: process.env.NODE_ENV === "production" ? 60 : 0,
+    localPatterns: [
+      {
+        pathname: "/images/**",
+      },
+    ],
   },
   // Enable strict mode for better React error detection
   reactStrictMode: true,
@@ -38,7 +43,10 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value:
+              process.env.NODE_ENV === "production"
+                ? "public, max-age=31536000, immutable"
+                : "no-store, must-revalidate",
           },
         ],
       },

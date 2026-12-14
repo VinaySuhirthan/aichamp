@@ -36,7 +36,7 @@ function ServiceCard({
           }`}
         >
           <Image
-            src={item.imageSrc}
+            src={`${item.imageSrc}?v=2`}
             alt={item.imageAlt}
             fill
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

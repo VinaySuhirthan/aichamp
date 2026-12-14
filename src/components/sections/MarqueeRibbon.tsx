@@ -4,20 +4,20 @@ import React from "react";
 import Floating3DShape from "@/components/ui/Floating3DShape";
 
 const capabilities = [
-  { icon: "⚡", label: "Autonomous AI Agents", category: "Core Intelligence" },
-  { icon: "✦", label: "Neural Video & Avatars", category: "Generative Media" },
-  { icon: "◈", label: "Custom Enterprise LLMs", category: "Deep Tech" },
-  { icon: "★", label: "Smart CRM & ERP Automations", category: "Workflow" },
-  { icon: "⬡", label: "Bespoke AI Publishing", category: "Authority" },
-  { icon: "●", label: "Predictive Analytics", category: "Data Science" },
-  { icon: "✦", label: "8K Ultra-HD Generative Art", category: "Visual Design" },
-  { icon: "◈", label: "Patent-Backed Frameworks", category: "Research" },
+  { icon: "⚡", label: "Web Design & Dev", category: "UI/UX" },
+  { icon: "✦", label: "Social Media Management", category: "Growth" },
+  { icon: "◈", label: "AI-Powered SEO", category: "Ranking" },
+  { icon: "★", label: "Autonomous AI Agents", category: "Automation" },
+  { icon: "⬡", label: "Custom AI Chatbots", category: "Support" },
+  { icon: "●", label: "AI Avatar & Video", category: "Media" },
+  { icon: "✦", label: "AI E-Book Publishing", category: "Content" },
+  { icon: "◈", label: "Champ Digital Store", category: "Assets" },
 ];
 
 const stats = [
   { value: "30+ Years", label: "Academic & AI Leadership", sub: "Doctoral Supervision" },
   { value: "200+", label: "Advanced AI Stacks Mastered", sub: "Harnessed & Taught" },
-  { value: "7 Patents", label: "Digital & Deep-Tech Innovations", sub: "4 Granted Global" },
+  { value: "11 Patents", label: "Digital & Deep-Tech Innovations", sub: "4 Granted Global" },
   { value: "100%", label: "Custom Human + AI Craft", sub: "Production Guaranteed" },
 ];
 
@@ -59,18 +59,25 @@ export default function MarqueeRibbon() {
           {stats.map((stat, i) => (
             <div
               key={i}
-              className="group relative p-5 sm:p-6 rounded-2xl bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/80 shadow-[0_0_20px_rgba(255,90,0,0.2)] hover:shadow-[0_12px_32px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
+              className="group relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-[#141414]/95 backdrop-blur-md border-2 border-[#FF5A00]/80 shadow-[0_0_20px_rgba(255,90,0,0.2)] hover:shadow-[0_12px_32px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
             >
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#FF5A00] group-hover:scale-125 transition-transform" />
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors">
-                  {stat.value}
-                </span>
-              </div>
-              <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#FFF4E5] mt-1">
+              {/* Top glowing accent line */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[3px] w-14 group-hover:w-3/4 bg-gradient-to-r from-transparent via-[#FF5A00] to-transparent transition-all duration-500 rounded-full"
+              />
+              {/* GPU-composited light sheen sweep on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#FF5A00]/15 to-transparent transform translate-x-0 group-hover:translate-x-[360%] transition-transform duration-700 ease-out"
+              />
+              <span className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#FFF4E5] group-hover:text-[#FF5A00] transition-colors mb-1">
+                {stat.value}
+              </span>
+              <span className="relative z-10 text-sm sm:text-base font-extrabold tracking-tight text-[#FFF4E5] mt-1">
                 {stat.label}
               </span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF8533] mt-1">
+              <span className="relative z-10 text-xs font-mono font-bold uppercase tracking-wider text-[#FF8533] mt-1">
                 {stat.sub}
               </span>
             </div>
