@@ -25,21 +25,21 @@ function ServiceCard({
     <div
       onClick={() => onOpenSpec(item)}
       className={`service-card-float-border group relative flex flex-col justify-between rounded-2xl border-2 border-[#FF5A00]/80 bg-[#141414] transition-all duration-300 cursor-pointer shadow-[0_0_22px_rgba(255,90,0,0.18)] hover:shadow-[0_12px_30px_rgba(255,90,0,0.45)] hover:border-[#FFF4E5] hover:-translate-y-0.5 w-full h-full select-none ${
-        compact ? "min-h-0 max-h-full p-2" : "min-h-[325px] max-h-[365px] p-3.5 sm:p-4"
+        compact ? "min-h-0 max-h-full p-2.5" : "min-h-[360px] max-h-[430px] p-3.5 sm:p-4"
       }`}
     >
       <div>
-        {/* Authentic 16:9 Image Frame */}
+        {/* Authentic 16:9 Image Frame (True 16:9 ratio, zero top/bottom clipping) */}
         <div
-          className={`relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 shrink-0 ${
-            compact ? "max-h-[70px] mb-1" : "max-h-[120px] sm:max-h-[132px] mb-2"
+          className={`relative aspect-[16/9] rounded-xl overflow-hidden bg-[#0D0D0D] border-2 border-[#FF5A00]/60 shrink-0 ${
+            compact ? "h-[112px] w-auto max-w-full mx-auto mb-1.5" : "w-full mb-2.5"
           }`}
         >
           <Image
-            src={`${item.imageSrc}?v=3`}
+            src={`${item.imageSrc}?v=4`}
             alt={item.imageAlt}
             fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
           />
         </div>
